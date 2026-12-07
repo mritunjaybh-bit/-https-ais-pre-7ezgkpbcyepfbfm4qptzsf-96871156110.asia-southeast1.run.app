@@ -299,8 +299,18 @@ export const FlavorMatcher: React.FC<FlavorMatcherProps> = ({
               Pack sizes (2g, 5g, 10g sachets) are being evaluated and will be confirmed at launch.
             </p>
 
-            {/* Actions: Join Waitlist */}
+            {/* Actions: Join Waitlist & View Details */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              {onOpenProductModal && (
+                <button
+                  type="button"
+                  onClick={() => onOpenProductModal(matchedProduct)}
+                  className="w-full sm:w-auto px-6 py-3.5 border border-[#c5a880]/50 text-[#fcfbf7] hover:border-[#c5a880] hover:text-[#c5a880] text-xs uppercase tracking-[0.2em] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>View Product Details</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => setWaitlistOpen(true)}

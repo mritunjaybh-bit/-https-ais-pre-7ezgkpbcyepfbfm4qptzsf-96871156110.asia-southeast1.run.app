@@ -371,42 +371,42 @@ export const PartnerPage: React.FC<PartnerPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <div className="space-y-2 p-5 border-l-2 border-[#c5a880] bg-[#fcfbf7]">
+            <div className="space-y-2 p-5 border border-[#c5a880]/30 bg-[#fcfbf7]">
               <h4 className="font-serif text-base text-[#140d09]">Product & Consistency</h4>
               <p className="text-xs text-[#6e635d] font-light leading-relaxed">
                 Disciplined batch-to-batch taste, aroma, and solubility consistency that honors the integrity of Vietnamese coffee.
               </p>
             </div>
 
-            <div className="space-y-2 p-5 border-l-2 border-[#c5a880] bg-[#fcfbf7]">
+            <div className="space-y-2 p-5 border border-[#c5a880]/30 bg-[#fcfbf7]">
               <h4 className="font-serif text-base text-[#140d09]">Manufacturing & Traceability</h4>
               <p className="text-xs text-[#6e635d] font-light leading-relaxed">
                 Clear ingredient pedigree, clean facility standards, and documented processing trails from source to sachet.
               </p>
             </div>
 
-            <div className="space-y-2 p-5 border-l-2 border-[#c5a880] bg-[#fcfbf7]">
+            <div className="space-y-2 p-5 border border-[#c5a880]/30 bg-[#fcfbf7]">
               <h4 className="font-serif text-base text-[#140d09]">Export Readiness</h4>
               <p className="text-xs text-[#6e635d] font-light leading-relaxed">
                 Experience in international freight, export compliance, documentation, and seamless port dispatch.
               </p>
             </div>
 
-            <div className="space-y-2 p-5 border-l-2 border-[#c5a880] bg-[#fcfbf7]">
+            <div className="space-y-2 p-5 border border-[#c5a880]/30 bg-[#fcfbf7]">
               <h4 className="font-serif text-base text-[#140d09]">Commercial Flexibility</h4>
               <p className="text-xs text-[#6e635d] font-light leading-relaxed">
                 Openness to scale in phases, pilot new SKU formats, and adjust commercial terms as market adoption accelerates.
               </p>
             </div>
 
-            <div className="space-y-2 p-5 border-l-2 border-[#c5a880] bg-[#fcfbf7]">
+            <div className="space-y-2 p-5 border border-[#c5a880]/30 bg-[#fcfbf7]">
               <h4 className="font-serif text-base text-[#140d09]">Quality & Compliance</h4>
               <p className="text-xs text-[#6e635d] font-light leading-relaxed">
                 Strict adherence to Indian food safety standards (FSSAI norms), packaging mandates, and testing rigor.
               </p>
             </div>
 
-            <div className="space-y-2 p-5 border-l-2 border-[#c5a880] bg-[#fcfbf7]">
+            <div className="space-y-2 p-5 border border-[#c5a880]/30 bg-[#fcfbf7]">
               <h4 className="font-serif text-base text-[#140d09]">Partnership Mindset</h4>
               <p className="text-xs text-[#6e635d] font-light leading-relaxed">
                 Direct, transparent communication and a collaborative problem-solving approach to cross-border brand building.

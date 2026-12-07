@@ -10,6 +10,9 @@ export interface CurrencyConfig {
 
 export type ProductCategory =
   | 'all'
+  | 'originals'
+  | 'signatures'
+  | 'discovery'
   | 'flavoured-coffee'
   | 'coffee-powder'
   | 'instant-coffee'
@@ -33,24 +36,62 @@ export type PackageSize =
   | 'Single Set'
   | 'Gift Bundle Box';
 
+export interface PrepInstruction {
+  mode: string;
+  waterSpec: string;
+  steps: string[];
+  note?: string;
+}
+
+export interface ProductFAQ {
+  q: string;
+  a: string;
+}
+
 export interface ProductItem {
   id: string;
   name: string;
   vietnameseName: string;
   tagline: string;
   description: string;
-  category: 'flavoured-coffee' | 'coffee-powder' | 'instant-coffee' | 'whole-bean' | 'brewing-gear';
-  flavorType?: 'Egg Custard' | 'Chocolate & Cacao' | 'Toasted Coconut' | 'Sea Salt Caramel' | 'Mekong Durian' | 'Spiced Cinnamon' | 'Pandan Leaf' | 'Lotus Blossom' | 'Highland Avocado' | 'Traditional Caramel Butter';
+  category:
+    | 'flavoured-coffee'
+    | 'coffee-powder'
+    | 'instant-coffee'
+    | 'whole-bean'
+    | 'brewing-gear'
+    | 'discovery';
+  collectionType?: 'originals' | 'signatures' | 'discovery';
+  productFormatLabel?: string;
+  flavorAccent?: 'espresso' | 'coconut' | 'chocolate' | 'mocha' | 'gold';
+  flavorType?:
+    | 'Egg Custard'
+    | 'Chocolate & Cacao'
+    | 'Toasted Coconut'
+    | 'Sea Salt Caramel'
+    | 'Mekong Durian'
+    | 'Spiced Cinnamon'
+    | 'Pandan Leaf'
+    | 'Lotus Blossom'
+    | 'Highland Avocado'
+    | 'Traditional Caramel Butter';
   basePriceINR: number;
   imageUrl: string;
   badge?: string;
   roastLevel?: 'Light' | 'Medium' | 'Medium-Dark' | 'Dark' | 'French Butter Roast';
   beanBlend?: string;
   caffeineScore?: number; // 1 to 5
+  caffeineNote?: string;
   tastingNotes?: string[];
   originRegion?: string;
   elevation?: string;
   process?: string;
+  netQuantity?: string;
+  servingsInfo?: string;
+  ingredientsNote?: string;
+  storageInstructions?: string;
+  prepInstructions?: PrepInstruction;
+  faqs?: ProductFAQ[];
   availableSizes: {
     size: PackageSize;
     priceMultiplier: number;
@@ -92,11 +133,20 @@ export interface CartItem {
   imageUrl: string;
   selectedSize: PackageSize;
   selectedGrind?: GrindOption;
-  category: 'flavoured-coffee' | 'coffee-powder' | 'instant-coffee' | 'whole-bean' | 'brewing-gear';
+  category:
+    | 'flavoured-coffee'
+    | 'coffee-powder'
+    | 'instant-coffee'
+    | 'whole-bean'
+    | 'brewing-gear'
+    | 'discovery';
 }
 
 export type ActiveTab =
   | 'shop'
+  | 'originals'
+  | 'signatures'
+  | 'discovery'
   | 'flavoured'
   | 'instant'
   | 'brew-studio'
@@ -210,7 +260,7 @@ export interface SiteSettings {
 export interface PreOrderRecord {
   id: string;
   customerName: string;
-  customerContact: string; // phone or email
+  customerContact: string;
   productId: string;
   productName: string;
   quantity: number;
@@ -225,7 +275,7 @@ export interface ProductReview {
   orderId: string;
   customerEmail: string;
   customerName: string;
-  rating: number; // 1 to 5
+  rating: number;
   title?: string;
   comment: string;
   status: 'pending' | 'approved' | 'rejected';
@@ -256,4 +306,3 @@ export interface CircleMember {
   joinedAt: string;
   history: CircleTransaction[];
 }
-

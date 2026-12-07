@@ -1,19 +1,5 @@
 import { BlogPost } from '../types';
 
-/**
- * ============================================================================
- * CÀ PHÊ VIETNAM - JOURNAL & BLOG POSTS DATABASE
- * ============================================================================
- * 
- * HOW TO ADD A NEW BLOG POST:
- * 1. Duplicate one of the post objects in the BLOG_POSTS array below.
- * 2. Give it a unique `id` and URL-friendly `slug` (e.g. 'my-new-coffee-guide').
- * 3. Update `title`, `excerpt`, `publishDate`, `dateISO`, and `readTime`.
- * 4. Fill in `metaTitle` (30-60 chars) and `metaDescription` (120-160 chars) for search engines.
- * 5. Add structured `content` blocks (headings, paragraphs, images, quotes, callouts, lists).
- * 6. Save this file — the post will automatically appear in the Journal listing and at /blog/:slug!
- */
-
 export const BLOG_POSTS: BlogPost[] = [
   {
     id: 'how-to-brew-vietnamese-phin-coffee',
@@ -24,12 +10,12 @@ export const BLOG_POSTS: BlogPost[] = [
     dateISO: '',
     readTime: '6 min read',
     category: 'Brewing Guides',
-    featuredImage: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80',
+    featuredImage: '/images/hero-ritual.jpg',
     imageCaption: 'The stainless steel Phin filter: gravity drip brewing over a layer of sweetened condensed milk.',
     author: {
       name: 'Cà Phê Editorial',
       role: 'Vietnamese Coffee Tradition',
-      avatar: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=200&q=80',
+      avatar: '/images/hero-ritual.jpg',
     },
     metaTitle: 'How to Brew Vietnamese Phin Coffee: Step-by-Step Guide | Cà Phê',
     metaDescription: 'Learn how to brew authentic Vietnamese Phin coffee at home. Master the slow-drip gravity filter, grind size, coffee-to-water ratio, and condensed milk layering.',
@@ -152,20 +138,20 @@ export const BLOG_POSTS: BlogPost[] = [
     dateISO: '',
     readTime: '5 min read',
     category: 'Coffee Knowledge',
-    featuredImage: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80',
-    imageCaption: 'Dark roasted Vietnamese Robusta beans compared to standard western drip coffee.',
+    featuredImage: '/images/product-black.jpg',
+    imageCaption: 'Bold Vietnamese coffee preparation compared to standard light-roast filter styles.',
     author: {
       name: 'Cà Phê Editorial',
       role: 'Vietnamese Coffee Tradition',
-      avatar: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=200&q=80',
+      avatar: '/images/product-black.jpg',
     },
     metaTitle: 'Vietnamese Coffee vs Regular Coffee: What Makes It Different?',
-    metaDescription: 'Discover what sets Vietnamese coffee apart: potent Robusta beans, traditional butter-roast profiles, Phin slow gravity extraction, and sweet condensed milk.',
+    metaDescription: 'Discover what sets Vietnamese coffee apart: potent Robusta beans, traditional roast profiles, Phin slow gravity extraction, and sweet condensed milk.',
     tags: ['Robusta', 'Coffee Beans', 'Roasting', 'Condensed Milk', 'Coffee Tradition'],
     content: [
       {
         type: 'paragraph',
-        text: 'Anyone who has taken their very first sip of authentic Vietnamese coffee will tell you the same thing: it is not simply coffee with a bit of milk. It is an entirely distinct sensory category. Thick, viscous, intensely aromatic, and delivering an unmistakable character, Vietnamese coffee differs from western drip coffee, espresso, or pour-overs in almost every foundational metric.',
+        text: 'Anyone who has taken their very first sip of authentic Vietnamese coffee will tell you the same thing: it is not simply coffee with a bit of milk. It is an entirely distinct sensory category. Thick, aromatic, and delivering an unmistakable character, Vietnamese coffee differs from western drip coffee, espresso, or pour-overs in several foundational ways.',
       },
       {
         type: 'heading',
@@ -174,64 +160,43 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'paragraph',
-        text: 'While the western third-wave specialty movement has historically centered around Arabica beans, Vietnam is the world’s leading producer of Coffea canephora (Robusta). The vast majority of Vietnam’s coffee harvest consists of Robusta.',
+        text: 'While western third-wave cafés have historically centered around Arabica beans, Vietnam is the world’s leading producer of Coffea canephora (Robusta). The vast majority of Vietnam’s coffee harvest consists of Robusta.',
       },
       {
         type: 'list',
         ordered: false,
         items: [
           'High Intensity: Robusta contains naturally higher caffeine density than standard Arabica beans, giving it a commanding bold character.',
-          'Lower Acidity: Robusta is known for low perceived acidity, delivering deep, earthy, dark chocolate, and smoky notes.',
-          'Rich Body & Viscosity: Robusta possesses natural body and soluble solids, resulting in a notably heavier, velvety mouthfeel.',
+          'Lower Acidity: Robusta is known for low perceived acidity, delivering deep, earthy, dark chocolate, and toasted notes.',
+          'Rich Body & Viscosity: Robusta possesses natural body and soluble solids, resulting in a notably heavier mouthfeel.',
         ],
       },
       {
         type: 'heading',
         level: 2,
-        text: '2. The Roasting Craft: The Heritage "Bơ" Roast',
+        text: '2. Roasting & Flavour Tradition',
       },
       {
         type: 'paragraph',
-        text: 'Traditional western coffee roasters emphasize light or medium roast curves to preserve floral acidity. In Vietnam, traditional roasters developed a technique known as "Rang Bơ" (butter roasting).',
-      },
-      {
-        type: 'paragraph',
-        text: 'During roasting, small amounts of clarified butter, caramelized sugar, or cacao liquor were traditionally introduced to coat the beans. This imparts an aroma of dark cocoa, toasted nuts, and warm caramel, complementing the natural strength of Robusta.',
+        text: 'Whereas many western roasters prioritize light floral acidity, traditional Vietnamese coffee traditions celebrate deep roasted warmth, cocoa depth, and caramelised character.',
       },
       {
         type: 'callout',
         title: 'Did You Know?',
-        text: 'Because Robusta produces high dissolved solids, it does not taste watered-down when poured over melting ice. It holds its bold profile from the first sip to the last drop.',
+        text: 'Because Vietnamese coffee produces rich body, it does not taste watered-down when poured over melting ice. It holds its bold profile from the first sip to the last drop.',
       },
       {
         type: 'heading',
         level: 2,
-        text: '3. Extraction Method: Gravity Phin vs. Pressurized Steam',
+        text: '3. Extraction Method & Everyday Convenience',
       },
       {
         type: 'paragraph',
-        text: 'Unlike espresso (which forces boiling water through compacted coffee at high pressure in 25 seconds) or paper drip (which absorbs essential oils), the Vietnamese Phin operates by gentle gravity over 4 to 5 minutes.',
-      },
-      {
-        type: 'paragraph',
-        text: 'The micro-perforated metal damper allows all natural coffee oils to pass directly into your cup, producing a brew with concentration and a smooth finish.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: '4. The Sweetened Condensed Milk Harmony',
-      },
-      {
-        type: 'paragraph',
-        text: 'Standard western coffee typically relies on fresh cold cow’s milk, half-and-half, or oat milk. In tropical Vietnam, fresh milk spoiled rapidly in the early 20th century, prompting the widespread adoption of canned sweetened condensed milk (Sữa đặc).',
-      },
-      {
-        type: 'paragraph',
-        text: 'The thick consistency and caramelized profile of condensed milk are uniquely suited to Robusta. Its sweetness balances the dark coffee notes, creating an iconic dessert-like cup.',
+        text: 'Whether slow-dripped in a metal Phin or prepared conveniently from single-serve sachets crafted for Indian kitchens, the hallmark of Vietnamese coffee remains concentrated richness balanced with effortless warmth.',
       },
       {
         type: 'quote',
-        text: 'Robusta commands attention. When paired with condensed milk, it is pure culinary harmony.',
+        text: 'Bold roasted character balanced with smooth sweetness defines classic Vietnamese café culture.',
         author: 'Vietnamese Tradition',
       },
     ],
@@ -240,25 +205,25 @@ export const BLOG_POSTS: BlogPost[] = [
     id: 'history-of-ca-phe-sua-da-vietnamese-iced-coffee',
     slug: 'history-of-ca-phe-sua-da-vietnamese-iced-coffee',
     title: 'The History of Cà Phê Sữa Đá (Vietnamese Iced Coffee)',
-    excerpt: 'Explore how French colonial roots, tropical innovation, and dairy scarcity sparked the legendary invention of Vietnam’s iconic iced milk coffee.',
+    excerpt: 'Explore how culinary ingenuity, tropical climate, and dairy traditions sparked the invention of Vietnam’s iconic iced milk coffee.',
     publishDate: '',
     dateISO: '',
     readTime: '7 min read',
     category: 'Heritage & Culture',
-    featuredImage: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=1200&q=80',
-    imageCaption: 'A morning café scene in Vietnam with iced coffee and condensed milk glasses.',
+    featuredImage: '/images/product-3in1.jpg',
+    imageCaption: 'A classic glass of Vietnamese iced coffee layered over sweetened condensed milk.',
     author: {
       name: 'Cà Phê Editorial',
       role: 'Vietnamese Coffee Tradition',
-      avatar: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=200&q=80',
+      avatar: '/images/product-3in1.jpg',
     },
     metaTitle: "The History of Cà Phê Sữa Đá: Vietnam's Iconic Iced Milk Coffee",
-    metaDescription: "From early coffee introduction to vibrant street cafés, uncover the story behind Vietnam's beloved Cà Phê Sữa Đá.",
+    metaDescription: "Uncover the story behind Vietnam's beloved Cà Phê Sữa Đá—where bold roasted coffee meets sweetened condensed milk and ice.",
     tags: ['History', 'Vietnamese Coffee', 'Cà Phê Sữa Đá', 'Heritage', 'Origins'],
     content: [
       {
         type: 'paragraph',
-        text: 'Walk through the sun-drenched alleys of Vietnamese cities on any given morning, and the rhythmic percussion of spoons clinking against tall glasses filled with ice will greet you. This is Cà Phê Sữa Đá: the national heartbeat of Vietnam.',
+        text: 'Walk through bustling Vietnamese cafés on a warm morning, and the clinking of spoons against tall glasses filled with ice greets every street corner. This is Cà Phê Sữa Đá: an everyday cultural institution.',
       },
       {
         type: 'heading',
@@ -267,84 +232,41 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: 'paragraph',
-        text: 'Coffee was introduced to Vietnam in the mid-19th century. While early attempts focused on delicate varieties, botanists and growers soon found that the climate and geography of the inland plateaus were uniquely suited for hearty Robusta.',
-      },
-      {
-        type: 'paragraph',
-        text: 'The warm tropical climate and distinct seasons established the region as an ideal home for resilient Robusta (Coffea canephora).',
+        text: 'Coffee arrived in Vietnam in the mid-19th century. Growers eventually found that the climate and terrain across Vietnam’s inland regions suited hearty, full-bodied Robusta.',
       },
       {
         type: 'heading',
         level: 2,
-        text: 'The Dairy Scarcity & Condensed Milk Tradition',
+        text: 'The Condensed Milk Tradition',
       },
       {
         type: 'paragraph',
-        text: 'Early European coffee traditions often relied on fresh dairy. However, in tropical climates prior to widespread refrigeration, fresh dairy was difficult to store. This prompted the widespread adoption of canned sweetened condensed milk (Sữa đặc).',
-      },
-      {
-        type: 'paragraph',
-        text: 'Because water is removed and sugar acts as a natural stabilizer, condensed milk remained shelf-stable for long journeys and humid environments without spoiling.',
+        text: 'In tropical environments before widespread refrigeration, fresh milk spoiled quickly. Sweetened condensed milk remained shelf-stable—and its thick, caramelised sweetness proved a natural partner to intensely roasted coffee.',
       },
       {
         type: 'callout',
         title: 'A Natural Pairing',
-        text: 'What began as practical ingenuity became a celebrated pairing. The thick, caramelized sweetness of condensed milk balances the bold intensity of Robusta.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Development of the Vietnamese Coffee Industry',
-      },
-      {
-        type: 'paragraph',
-        text: 'Over recent decades, focused agricultural development transformed Vietnam into the world’s second-largest coffee producer and the undisputed leader in Robusta production.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Smallholder farming communities across the coffee-growing regions became the foundation of an expansive coffee economy.',
-      },
-      {
-        type: 'heading',
-        level: 2,
-        text: 'Sidewalk Cafés (Cà Phê Bệt) & The Modern Ritual',
-      },
-      {
-        type: 'paragraph',
-        text: 'In modern Vietnam, coffee is far more than a morning beverage — it is a vibrant social tradition. "Đi cà phê" (let’s go for coffee) is an invitation to converse, slow down, and enjoy time with companions.',
-      },
-      {
-        type: 'paragraph',
-        text: 'From traditional sidewalk stalls to contemporary specialty cafés, Cà Phê Sữa Đá remains a timeless bridge connecting Vietnam’s coffee heritage with enthusiasts around the world.',
+        text: 'What began as practical ingenuity became a celebrated pairing worldwide—especially welcome in warm weather across Vietnam and India alike.',
       },
       {
         type: 'quote',
-        text: 'To drink Cà Phê Sữa Đá is to drink Vietnam’s coffee story: inventive, deeply rich, and balanced.',
+        text: 'To drink Cà Phê Sữa Đá is to taste a balance of strength, warmth, and simplicity.',
         author: 'Cà Phê Editorial',
       },
     ],
   },
 ];
 
-/**
- * Helper to fetch a blog post by its URL-friendly slug
- */
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   if (!slug) return undefined;
   const cleanSlug = slug.toLowerCase().trim();
   return BLOG_POSTS.find((p) => p.slug.toLowerCase() === cleanSlug);
 }
 
-/**
- * Helper to fetch all blog posts
- */
 export function getAllBlogPosts(): BlogPost[] {
   return [...BLOG_POSTS];
 }
 
-/**
- * Helper to fetch recent or related posts excluding the current one
- */
 export function getRecentBlogPosts(excludeSlug?: string, limit: number = 2): BlogPost[] {
   return BLOG_POSTS.filter((p) => p.slug !== excludeSlug).slice(0, limit);
 }

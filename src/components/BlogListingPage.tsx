@@ -3,12 +3,9 @@ import { BlogPost } from '../types';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { BlogSEO } from './BlogSEO';
 import {
-  BookOpen,
-  Calendar,
   Clock,
   ArrowRight,
   Search,
-  Sparkles,
   ShoppingBag,
   Coffee,
   CheckCircle2,
@@ -50,45 +47,39 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
     });
   }, [selectedCategory, searchQuery]);
 
-  const featuredPost = BLOG_POSTS[0]; // Spotlight first guide
+  const featuredPost = BLOG_POSTS[0];
 
   return (
-    <div className="w-full max-w-full overflow-hidden bg-[#fff8f6] py-8 sm:py-12">
-      {/* Dynamic SEO Meta Tags for Blog Listing */}
+    <div className="w-full max-w-full overflow-hidden bg-[#fcfbf7] py-10 sm:py-14 font-sans text-[#140d09]">
       <BlogSEO isListing={true} />
 
-      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 space-y-10">
-        {/* Editorial Journal Header Banner */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#feca4d]/20 border border-[#feca4d]/50 text-[#785a00] text-xs font-bold tracking-wider uppercase">
-            <BookOpen className="w-3.5 h-3.5 text-[#785a00]" />
-            <span>The Cà Phê Journal</span>
-          </div>
-
-          <h1
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#271310] tracking-tight font-serif-brand"
-            style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
-          >
-            Stories, Brew Guides & Origins
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Editorial Header */}
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-[#9c7e54] block">
+            The Cà Phê Journal
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#140d09] tracking-tight font-serif">
+            Stories, Preparation Guides & Origins
           </h1>
-
-          <p className="text-sm sm:text-base text-[#504442] leading-relaxed max-w-2xl mx-auto">
-            Immerse yourself in Vietnam’s rich coffee heritage. From mastering the meditative Phin gravity dripper and understanding potent volcanic Robusta to the 19th-century invention of Cà Phê Sữa Đá.
+          <div className="w-12 h-px bg-[#c5a880] mx-auto" />
+          <p className="text-sm sm:text-base text-[#4a3f37] font-light leading-relaxed max-w-2xl mx-auto">
+            Explore Vietnam’s rich coffee heritage—from Phin filter traditions and condensed milk classics to everyday instant convenience.
           </p>
         </div>
 
-        {/* Search & Category Filter Controls */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-b border-[#d3c3c0]/50 pb-6">
-          {/* Category Filter Pills */}
+        {/* Category Filter Tabs & Search */}
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-b border-[#c5a880]/25 pb-5">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                className={`px-4 py-2 text-xs uppercase tracking-[0.14em] whitespace-nowrap border transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#271310] text-white shadow-xs'
-                    : 'bg-white text-[#504442] hover:text-[#271310] hover:bg-[#faf2f0] border border-[#d3c3c0]'
+                    ? 'bg-[#140d09] text-[#c5a880] border-[#140d09] font-medium'
+                    : 'bg-white text-[#5e524b] hover:text-[#140d09] border-[#c5a880]/30'
                 }`}
               >
                 {cat}
@@ -96,80 +87,63 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
             ))}
           </div>
 
-          {/* Search Input Box */}
           <div className="relative w-full md:w-72 shrink-0">
-            <Search className="w-4 h-4 text-[#827472] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#8c827a] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Search articles or brew tips..."
+              placeholder="Search articles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-white rounded-xl border border-[#d3c3c0] text-xs text-[#271310] placeholder:text-[#827472] focus:outline-none focus:border-[#785a00] focus:ring-1 focus:ring-[#785a00] transition-colors"
+              className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#c5a880]/35 text-xs text-[#140d09] placeholder:text-[#8c827a] focus:outline-none focus:border-[#140d09]"
             />
           </div>
         </div>
 
-        {/* Featured Spotlight Card (Shown when viewing "All" and no search query) */}
+        {/* Featured Guide */}
         {selectedCategory === 'All' && !searchQuery && featuredPost && (
-          <div className="bg-white rounded-2xl border border-[#d3c3c0] overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+          <div className="bg-white border border-[#c5a880]/35 overflow-hidden group">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-              {/* Image Column */}
-              <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-96 overflow-hidden bg-[#271310]/5">
+              <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-96 overflow-hidden bg-[#140d09]">
                 <img
                   src={featuredPost.featuredImage}
                   alt={featuredPost.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="absolute top-4 left-4">
-                  <span className="bg-[#feca4d] text-[#271310] text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow-xs flex items-center gap-1.5">
-                    <Sparkles className="w-3 h-3" />
-                    Featured Masterclass
-                  </span>
-                </div>
+                <span className="absolute top-4 left-4 bg-[#140d09]/90 text-[#c5a880] text-[10px] font-medium uppercase px-3 py-1 tracking-[0.2em] border border-[#c5a880]/40">
+                  Featured Guide
+                </span>
               </div>
 
-              {/* Content Column */}
               <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
-                <div className="flex items-center gap-3 text-xs text-[#827472]">
-                  <span className="font-semibold text-[#785a00] uppercase tracking-wider text-[11px] bg-[#feca4d]/20 px-2.5 py-0.5 rounded-full">
+                <div className="flex items-center gap-2 text-xs text-[#6e635d]">
+                  <span className="font-medium text-[#9c7e54] uppercase tracking-[0.16em] text-[11px]">
                     {featuredPost.category}
                   </span>
-                  <span>•</span>
-                  <div className="flex items-center gap-1">
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>{featuredPost.readTime}</span>
-                  </div>
+                    {featuredPost.readTime}
+                  </span>
                 </div>
 
                 <h2
-                  className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#271310] group-hover:text-[#785a00] transition-colors leading-tight font-serif-brand cursor-pointer"
-                  style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
                   onClick={() => onSelectPost(featuredPost)}
+                  className="text-2xl lg:text-3xl font-normal text-[#140d09] group-hover:text-[#9c7e54] transition-colors leading-tight font-serif cursor-pointer"
                 >
                   {featuredPost.title}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-[#504442] leading-relaxed line-clamp-3">
+                <p className="text-xs sm:text-sm text-[#4a3f37] font-light leading-relaxed line-clamp-3">
                   {featuredPost.excerpt}
                 </p>
 
-                {/* Author Info */}
-                <div className="flex items-center justify-between pt-2 border-t border-[#f4ecea]">
-                  <div className="flex items-center gap-2.5">
-                    <div>
-                      <div className="text-xs font-semibold text-[#271310]">
-                        By Cà Phê Editorial
-                      </div>
-                      <div className="text-[10px] text-[#827472]">
-                        Vietnamese Coffee Tradition
-                      </div>
-                    </div>
-                  </div>
-
+                <div className="flex items-center justify-between pt-3 border-t border-[#c5a880]/20">
+                  <span className="text-[11px] text-[#6e635d]">By Cà Phê Editorial</span>
                   <button
+                    type="button"
                     onClick={() => onSelectPost(featuredPost)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#785a00] hover:text-[#271310] group-hover:translate-x-0.5 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-medium text-[#140d09] hover:text-[#9c7e54] cursor-pointer"
                   >
                     <span>Read Article</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -180,96 +154,80 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
           </div>
         )}
 
-        {/* Grid of Articles */}
+        {/* Articles Grid */}
         <div>
           <div className="flex items-center justify-between mb-6">
-            <h3
-              className="text-xl font-bold text-[#271310] font-serif-brand"
-              style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
-            >
-              {selectedCategory === 'All' ? 'All Articles & Guides' : `${selectedCategory} (${filteredPosts.length})`}
+            <h3 className="text-xl font-normal text-[#140d09] font-serif">
+              {selectedCategory === 'All'
+                ? 'All Articles & Guides'
+                : `${selectedCategory} (${filteredPosts.length})`}
             </h3>
-            <span className="text-xs text-[#827472]">
+            <span className="text-xs text-[#6e635d] tabular-nums">
               Showing {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'}
             </span>
           </div>
 
           {filteredPosts.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-2xl border border-[#d3c3c0] p-8 space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[#faf2f0] flex items-center justify-center text-[#785a00] mx-auto">
-                <Coffee className="w-6 h-6" />
-              </div>
-              <h4 className="text-base font-bold text-[#271310]">No articles found</h4>
-              <p className="text-xs text-[#827472] max-w-sm mx-auto">
-                We couldn’t find any articles matching your search query. Try clearing your filters or search for "Phin" or "Robusta".
+            <div className="text-center py-16 bg-white border border-[#c5a880]/30 p-8 space-y-4">
+              <Coffee className="w-8 h-8 text-[#9c7e54] mx-auto" />
+              <h4 className="text-base font-serif text-[#140d09]">No articles found</h4>
+              <p className="text-xs text-[#5e524b] font-light max-w-sm mx-auto">
+                Try clearing your filters or searching another coffee term.
               </p>
               <button
+                type="button"
                 onClick={() => {
                   setSelectedCategory('All');
                   setSearchQuery('');
                 }}
-                className="px-4 py-2 bg-[#271310] text-white text-xs font-bold rounded-lg hover:bg-[#3d201c] transition-colors cursor-pointer"
+                className="px-5 py-2.5 bg-[#140d09] text-[#c5a880] text-xs uppercase tracking-[0.16em] font-medium cursor-pointer"
               >
                 Reset Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {filteredPosts.map((post) => (
                 <article
                   key={post.id}
                   onClick={() => onSelectPost(post)}
-                  className="bg-white rounded-2xl border border-[#d3c3c0]/80 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col group cursor-pointer hover:-translate-y-1"
+                  className="bg-white border border-[#c5a880]/30 hover:border-[#140d09] overflow-hidden transition-colors flex flex-col justify-between group cursor-pointer"
                 >
-                  {/* Article Thumbnail */}
-                  <div className="relative h-48 sm:h-52 overflow-hidden bg-[#271310]/5">
-                    <img
-                      src={post.featuredImage}
-                      alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#785a00] text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full tracking-wider border border-[#d3c3c0]">
-                      {post.category}
-                    </span>
-                  </div>
+                  <div>
+                    <div className="relative aspect-4/3 overflow-hidden bg-[#140d09]">
+                      <img
+                        src={post.featuredImage}
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                    </div>
 
-                  {/* Card Body */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2.5">
-                      {/* Meta stats: Read Time */}
-                      <div className="flex items-center gap-2 text-[11px] text-[#827472]">
-                        <Clock className="w-3 h-3" />
+                    <div className="p-6 space-y-2.5">
+                      <div className="flex items-center gap-2 text-[11px] text-[#6e635d]">
+                        <span className="text-[#9c7e54] uppercase tracking-[0.16em] font-medium">
+                          {post.category}
+                        </span>
+                        <span aria-hidden="true">·</span>
                         <span>{post.readTime}</span>
                       </div>
 
-                      {/* Title */}
-                      <h4
-                        className="text-base sm:text-lg font-bold text-[#271310] group-hover:text-[#785a00] transition-colors leading-snug font-serif-brand line-clamp-2"
-                        style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
-                      >
+                      <h4 className="text-lg font-serif font-normal text-[#140d09] group-hover:text-[#9c7e54] transition-colors leading-snug line-clamp-2">
                         {post.title}
                       </h4>
 
-                      {/* Excerpt */}
-                      <p className="text-xs text-[#504442] leading-relaxed line-clamp-3">
+                      <p className="text-xs text-[#4a3f37] font-light leading-relaxed line-clamp-3">
                         {post.excerpt}
                       </p>
                     </div>
+                  </div>
 
-                    {/* Footer: Author & Read Link */}
-                    <div className="pt-3 border-t border-[#f4ecea] flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-medium text-[#504442]">
-                          By Cà Phê Editorial
-                        </span>
-                      </div>
-
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#785a00] group-hover:text-[#271310] transition-colors">
-                        <span>Read</span>
-                        <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                    </div>
+                  <div className="px-6 pb-5 pt-3 border-t border-[#c5a880]/15 flex items-center justify-between text-xs">
+                    <span className="text-[11px] text-[#8c827a]">By Cà Phê Editorial</span>
+                    <span className="inline-flex items-center gap-1 uppercase tracking-[0.14em] text-[11px] font-medium text-[#140d09]">
+                      <span>Read</span>
+                      <ArrowRight className="w-3 h-3 text-[#9c7e54]" />
+                    </span>
                   </div>
                 </article>
               ))}
@@ -277,36 +235,30 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
           )}
         </div>
 
-        {/* Bottom Call to Action: Authentic Vietnamese Coffee */}
-        <div className="bg-[#271310] text-white rounded-2xl p-6 sm:p-10 border border-[#785a00]/40 relative overflow-hidden shadow-md">
-          <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#feca4d] bg-[#feca4d]/10 px-3 py-1 rounded-full border border-[#feca4d]/30 inline-block">
-              Authentic Vietnamese Coffee Tradition
+        {/* Bottom CTA */}
+        <div className="bg-[#140d09] text-[#fcfbf7] p-8 sm:p-10 border border-[#c5a880]/35">
+          <div className="max-w-2xl space-y-4">
+            <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#c5a880] block">
+              Cà Phê · Launching Soon in India
             </span>
-
-            <h3
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-serif-brand"
-              style={{ fontFamily: 'Playfair Display, Georgia, serif' }}
-            >
-              Discover the Authentic Vietnamese Ritual
+            <h3 className="text-2xl sm:text-3xl font-normal text-[#fcfbf7] font-serif">
+              Explore Our Planned Coffee Range
             </h3>
-
-            <p className="text-xs sm:text-sm text-[#d3c3c0] leading-relaxed">
-              A premium Vietnamese-origin coffee brand, being developed for the Indian market. Launching soon. Explore our planned product range and join the early access waitlist.
+            <p className="text-xs sm:text-sm text-[#d7cfc7] font-light leading-relaxed">
+              Discover Vietnamese 3-in-1 Instant Coffee, Pure Vietnamese Instant Black Coffee, Coconut Coffee, Chocolate Coffee, Iced Mocha, and the Discovery Tasting Pack.
             </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
+                type="button"
                 onClick={onNavigateToShop}
-                className="bg-[#feca4d] hover:bg-[#e5b33d] text-[#271310] text-xs font-bold px-5 py-2.5 rounded-xl transition-all duration-200 shadow-sm flex items-center gap-2 cursor-pointer active:scale-95"
+                className="bg-[#c5a880] hover:bg-[#d8be98] text-[#140d09] text-xs font-semibold uppercase tracking-[0.16em] px-6 py-3 transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                <span>Shop Fresh Coffee & Phin Kits</span>
+                <span>Explore Coffee Collections</span>
               </button>
-
-              <div className="flex items-center gap-1.5 text-xs text-[#f4eceb] ml-2">
-                <CheckCircle2 className="w-4 h-4 text-[#feca4d]" />
-                <span>Free shipping on orders above ₹799</span>
+              <div className="flex items-center gap-1.5 text-xs text-[#c8bfb7]">
+                <CheckCircle2 className="w-4 h-4 text-[#c5a880]" />
+                <span>Single-serve convenience sachets</span>
               </div>
             </div>
           </div>

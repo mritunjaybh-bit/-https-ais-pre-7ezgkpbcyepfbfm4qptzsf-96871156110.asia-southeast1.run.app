@@ -17,7 +17,7 @@ import {
   ArrowLeft,
   XCircle,
   Coffee,
-  Lock
+  Lock,
 } from 'lucide-react';
 
 interface TrackOrderPageProps {
@@ -33,7 +33,6 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
   initialContact = '',
   onBackToShop,
 }) => {
-  // Read Order ID directly from initialOrderId prop or URL query parameter (?orderId=... or ?order_id=...)
   const [orderIdInput, setOrderIdInput] = useState<string>(() => {
     if (initialOrderId) return initialOrderId;
     if (typeof window !== 'undefined') {
@@ -62,14 +61,12 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
     return '';
   });
 
-  const [isPreFilledFromUrl, setIsPreFilledFromUrl] = useState<boolean>(false);
   const [verifiedOrder, setVerifiedOrder] = useState<PlacedOrder | null>(null);
   const [hasSearched, setHasSearched] = useState<boolean>(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [copiedTracking, setCopiedTracking] = useState<boolean>(false);
   const contactInputRef = React.useRef<HTMLInputElement | null>(null);
 
-  // Sync with prop updates and URL parameters
   useEffect(() => {
     let effectiveOrderId = initialOrderId;
     let effectiveContact = initialContact;
@@ -97,13 +94,11 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
 
     if (effectiveOrderId) {
       setOrderIdInput(effectiveOrderId);
-      setIsPreFilledFromUrl(true);
     }
     if (effectiveContact) {
       setContactInput(effectiveContact);
     }
 
-    // Auto-verify if both Order ID and contact details are available
     if (effectiveOrderId && effectiveContact) {
       const match = verifyAndGetOrder(effectiveOrderId, effectiveContact);
       if (match) {
@@ -118,7 +113,6 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
         });
       }
     } else if (effectiveOrderId && !effectiveContact) {
-      // Focus contact input field automatically for seamless verification
       setTimeout(() => {
         contactInputRef.current?.focus();
       }, 100);
@@ -144,14 +138,13 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
       setVerifiedOrder(order);
       setSearchError(null);
     } else {
-      // Try fetching from server database
       fetchOrderFromServer(cleanId, cleanContact).then((serverOrder) => {
         if (serverOrder) {
           setVerifiedOrder(serverOrder);
           setSearchError(null);
         } else {
           setVerifiedOrder(null);
-          setSearchError("Order ID and contact details don't match — please check and try again.");
+          setSearchError("Order ID and contact details do not match — please check and try again.");
         }
       });
     }
@@ -163,73 +156,69 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
     setTimeout(() => setCopiedTracking(false), 2000);
   };
 
-  // Helper to map order status into progressive step index
   const getStageIndex = (status: OrderState): number => {
     if (status === 'Cancelled') return -1;
     if (status === 'Delivered') return 3;
     if (status === 'In Transit') return 2;
     if (status === 'Confirmed' || status === 'Packaged & Sealed') return 1;
-    return 0; // 'Order Placed' or 'Order Placed & Roasting'
+    return 0;
   };
 
   const currentStageIndex = verifiedOrder ? getStageIndex(verifiedOrder.status) : 0;
   const isCancelled = verifiedOrder?.status === 'Cancelled';
 
   const stages: { label: string; sub: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { label: 'Order Placed', sub: 'Received & Queued at Roastery', icon: Clock },
-    { label: 'Confirmed', sub: 'Basalt Roast & Foil Degas Seal', icon: Package },
-    { label: 'In Transit', sub: 'Dispatched via Air Courier', icon: Truck },
+    { label: 'Order Placed', sub: 'Received & Queued for Dispatch', icon: Clock },
+    { label: 'Confirmed', sub: 'Sealed & Quality Checked', icon: Package },
+    { label: 'In Transit', sub: 'Dispatched via Courier Partner', icon: Truck },
     { label: 'Delivered', sub: 'Delivered to Doorstep', icon: CheckCircle },
   ];
 
   return (
-    <div className="w-full max-w-[1000px] mx-auto px-4 sm:px-6 py-8">
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 font-sans text-[#140d09]">
       {/* Header Bar */}
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d3c3c0]/60 pb-4">
+      <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#c5a880]/25 pb-5">
         <div>
           <button
             type="button"
             onClick={onBackToShop}
-            className="inline-flex items-center gap-1.5 text-xs text-[#785a00] hover:text-[#271310] font-semibold transition-colors mb-1 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#9c7e54] hover:text-[#140d09] font-medium transition-colors mb-2 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Shop</span>
           </button>
-          <h1
-            className="font-serif font-bold text-2xl sm:text-3xl text-[#271310]"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            Track Your Coffee Delivery
+          <h1 className="font-serif font-normal text-3xl sm:text-4xl text-[#140d09]">
+            Track Your Order
           </h1>
-          <p className="text-xs text-[#504442] mt-0.5">
-            Enter your Order ID and the email or phone number used during checkout to view real-time delivery status.
+          <p className="text-xs sm:text-sm text-[#5e524b] font-light mt-1">
+            Enter your Order ID and the email or phone number used during checkout to verify delivery progress.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#504442] bg-[#faf2f0] border border-[#d3c3c0] px-3 py-2 rounded-xl">
-          <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />
-          <span>Verified Customer Access • Read-Only Tracking</span>
+        <div className="flex items-center gap-2 text-xs text-[#4a3f37] bg-[#f8f5ee] border border-[#c5a880]/30 px-3.5 py-2.5 shrink-0">
+          <ShieldCheck className="w-4 h-4 text-[#9c7e54] flex-shrink-0" />
+          <span>Verified Customer Access · Read-Only Tracking</span>
         </div>
       </div>
 
       {/* Verification Search Box */}
-      <div className="bg-white rounded-2xl border border-[#d3c3c0]/70 p-6 shadow-sm mb-8">
+      <div className="bg-white border border-[#c5a880]/35 p-6 sm:p-8 mb-8">
         {orderIdInput && !verifiedOrder && (
-          <div className="mb-4 p-3 rounded-xl bg-[#faf2f0] border border-[#785a00]/30 flex items-center gap-2.5 text-xs text-[#271310]">
-            <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+          <div className="mb-5 p-3.5 bg-[#f8f5ee] border border-[#c5a880]/40 flex items-center gap-2.5 text-xs text-[#140d09]">
+            <CheckCircle className="w-4 h-4 text-emerald-700 flex-shrink-0" />
             <span>
-              Order ID <strong className="font-mono text-[#785a00] font-bold">{orderIdInput}</strong> pre-filled from your tracking link. Please enter your email or phone below to view real-time delivery status.
+              Order ID <strong className="font-mono text-[#9c7e54] font-semibold tabular-nums">{orderIdInput}</strong> loaded from your tracking link. Enter your email or phone below to view live status.
             </span>
           </div>
         )}
 
-        <form onSubmit={handleVerifyAndTrack} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <form onSubmit={handleVerifyAndTrack} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label htmlFor="orderIdInput" className="text-[11px] font-bold text-[#827472] uppercase block mb-1.5 flex items-center justify-between">
+              <label htmlFor="orderIdInput" className="text-[11px] font-medium text-[#6e635d] uppercase tracking-[0.16em] mb-1.5 flex items-center justify-between">
                 <span>Order ID *</span>
                 {orderIdInput && (
-                  <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                  <span className="text-[10px] text-emerald-800 font-medium bg-emerald-50 px-2 py-0.5 border border-emerald-200">
                     Pre-filled
                   </span>
                 )}
@@ -244,15 +233,15 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
                   if (searchError) setSearchError(null);
                 }}
                 placeholder="e.g. CP-849201"
-                className="w-full bg-[#faf2f0] border border-[#d3c3c0] rounded-xl px-3.5 py-2.5 text-xs font-mono uppercase text-[#271310] placeholder:normal-case placeholder:text-[#a0918e] focus:outline-none focus:border-[#785a00] focus:ring-1 focus:ring-[#785a00]"
+                className="w-full min-h-[44px] bg-[#f8f5ee] border border-[#c5a880]/35 px-3.5 py-2.5 text-xs font-mono uppercase text-[#140d09] placeholder:normal-case placeholder:text-[#8c827a] focus:outline-none focus:border-[#140d09] tabular-nums"
               />
-              <span className="text-[10px] text-[#827472] mt-1 block">
-                Found in your order confirmation email or screen.
+              <span className="text-[11px] text-[#8c827a] mt-1 block">
+                Found in your order confirmation email.
               </span>
             </div>
 
             <div>
-              <label htmlFor="contactInput" className="text-[11px] font-bold text-[#827472] uppercase block mb-1.5">
+              <label htmlFor="contactInput" className="text-[11px] font-medium text-[#6e635d] uppercase tracking-[0.16em] block mb-1.5">
                 Email Address or Phone Number *
               </label>
               <input
@@ -266,23 +255,23 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
                   if (searchError) setSearchError(null);
                 }}
                 placeholder="e.g. yourname@example.com or 9876543210"
-                className="w-full bg-[#faf2f0] border border-[#d3c3c0] rounded-xl px-3.5 py-2.5 text-xs text-[#271310] placeholder:text-[#a0918e] focus:outline-none focus:border-[#785a00] focus:ring-1 focus:ring-[#785a00]"
+                className="w-full min-h-[44px] bg-[#f8f5ee] border border-[#c5a880]/35 px-3.5 py-2.5 text-xs text-[#140d09] placeholder:text-[#8c827a] focus:outline-none focus:border-[#140d09]"
               />
-              <span className="text-[10px] text-[#827472] mt-1 block">
-                The exact contact detail entered during checkout.
+              <span className="text-[11px] text-[#8c827a] mt-1 block">
+                Must match the contact entered at checkout.
               </span>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-            <div className="flex items-center gap-2 text-[11px] text-[#827472]">
-              <Lock className="w-3.5 h-3.5 text-[#785a00]" />
-              <span>Two-factor verification protects order privacy & shipping details.</span>
+            <div className="flex items-center gap-2 text-[11px] text-[#6e635d]">
+              <Lock className="w-3.5 h-3.5 text-[#9c7e54]" />
+              <span>Two-factor verification protects customer privacy and delivery details.</span>
             </div>
             <button
               type="submit"
               id="verify-track-button"
-              className="w-full sm:w-auto px-6 py-2.5 bg-[#785a00] hover:bg-[#8e6b00] active:scale-[0.99] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+              className="w-full sm:w-auto min-h-[46px] px-7 py-2.5 bg-[#140d09] hover:bg-[#241812] text-[#c5a880] font-semibold text-xs uppercase tracking-[0.18em] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <Search className="w-4 h-4" />
               <span>Verify & Track Order</span>
@@ -290,14 +279,13 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
           </div>
         </form>
 
-        {/* Verification Error Notice */}
         {searchError && (
-          <div className="mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-900 flex items-start gap-2.5">
+          <div className="mt-5 p-3.5 bg-rose-50 border border-rose-300 text-xs text-rose-900 flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 text-rose-700 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold">{searchError}</p>
+              <p className="font-medium">{searchError}</p>
               <p className="text-[11px] text-rose-800 mt-0.5">
-                Double-check for any typos in the Order ID (e.g. CP-XXXXXX) or verify that you're using the exact email or phone number entered at checkout.
+                Double-check your Order ID (e.g. CP-XXXXXX) or verify the exact email or phone number used during checkout.
               </p>
             </div>
           </div>
@@ -307,25 +295,23 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
       {/* Verified Order Read-Only Details */}
       {verifiedOrder ? (
         <div className="space-y-6">
-          {/* Main Status Card */}
-          <div className="bg-white rounded-2xl border border-[#d3c3c0] p-6 shadow-sm space-y-6">
-            {/* Header info */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#f4ecea] pb-4">
+          <div className="bg-white border border-[#c5a880]/35 p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#c5a880]/20 pb-4">
               <div>
-                <span className="text-[10px] font-mono text-[#827472] uppercase tracking-wider block">
+                <span className="text-[10px] font-mono text-[#8c827a] uppercase tracking-wider block">
                   Verified Order Record
                 </span>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <h2 className="font-serif font-bold text-xl text-[#271310] font-mono">
+                <div className="flex flex-wrap items-center gap-3 mt-1">
+                  <h2 className="font-mono font-semibold text-xl text-[#140d09] tabular-nums">
                     {verifiedOrder.orderId}
                   </h2>
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                    className={`px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] border ${
                       isCancelled
-                        ? 'bg-rose-100 text-rose-800 border border-rose-200'
+                        ? 'bg-rose-50 text-rose-800 border-rose-200'
                         : verifiedOrder.status === 'Delivered'
-                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                        : 'bg-[#feca4d]/20 text-[#785a00] border border-[#feca4d]'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : 'bg-[#f8f5ee] text-[#9c7e54] border-[#c5a880]/45'
                     }`}
                   >
                     {verifiedOrder.status}
@@ -333,9 +319,9 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
                 </div>
               </div>
 
-              <div className="text-right sm:text-right">
-                <span className="text-[10px] text-[#827472] block">Order Placed On</span>
-                <span className="text-xs font-semibold text-[#271310]">
+              <div className="text-left sm:text-right tabular-nums">
+                <span className="text-[10px] text-[#8c827a] uppercase tracking-wider block">Order Placed On</span>
+                <span className="text-xs font-medium text-[#140d09]">
                   {verifiedOrder.timestamp
                     ? new Date(verifiedOrder.timestamp).toLocaleDateString('en-IN', {
                         day: 'numeric',
@@ -349,21 +335,19 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
               </div>
             </div>
 
-            {/* If Cancelled */}
             {isCancelled ? (
-              <div className="p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-900 flex items-start gap-3">
+              <div className="p-4 bg-rose-50 border border-rose-300 text-xs text-rose-900 flex items-start gap-3">
                 <XCircle className="w-5 h-5 text-rose-700 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-bold text-sm">This order has been cancelled</h3>
-                  <p className="mt-1 text-[#504442]">
-                    If a payment was captured online, your refund is automatically routed to your original payment source within 3-5 business days. Please contact support@caphevietnam.in for any questions.
+                  <h3 className="font-medium text-sm">This order has been cancelled</h3>
+                  <p className="mt-1 text-[#4a3f37]">
+                    If an online payment was captured, refunds are routed automatically to your original payment source within 3–5 business days.
                   </p>
                 </div>
               </div>
             ) : (
-              /* Progressive Delivery Timeline */
               <div className="py-2">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 relative">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {stages.map((stg, idx) => {
                     const Icon = stg.icon;
                     const isCompleted = currentStageIndex >= idx;
@@ -372,50 +356,42 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
                     return (
                       <div
                         key={stg.label}
-                        className={`p-3.5 rounded-xl border transition-all text-left flex flex-col justify-between ${
+                        className={`p-4 border transition-all text-left flex flex-col justify-between ${
                           isCurrent
-                            ? 'bg-[#271310] text-white border-[#271310] shadow-md ring-2 ring-[#feca4d]/60'
+                            ? 'bg-[#140d09] text-[#fcfbf7] border-[#140d09]'
                             : isCompleted
-                            ? 'bg-emerald-50 text-emerald-900 border-emerald-300'
-                            : 'bg-[#faf2f0] text-[#827472] border-[#d3c3c0]/70'
+                            ? 'bg-emerald-50 text-emerald-950 border-emerald-300'
+                            : 'bg-[#f8f5ee] text-[#8c827a] border-[#c5a880]/25'
                         }`}
                       >
-                        <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center justify-between mb-3">
                           <div
-                            className={`w-7 h-7 rounded-lg flex items-center justify-center ${
+                            className={`w-7 h-7 flex items-center justify-center ${
                               isCurrent
-                                ? 'bg-[#feca4d] text-[#271310]'
+                                ? 'bg-[#c5a880] text-[#140d09]'
                                 : isCompleted
-                                ? 'bg-emerald-600 text-white'
-                                : 'bg-[#f4ecea] text-[#827472]'
+                                ? 'bg-emerald-700 text-white'
+                                : 'bg-[#efe9de] text-[#8c827a]'
                             }`}
                           >
                             <Icon className="w-3.5 h-3.5" />
                           </div>
-                          <span
-                            className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                              isCurrent
-                                ? 'bg-white/20 text-white'
-                                : isCompleted
-                                ? 'bg-emerald-200/80 text-emerald-900'
-                                : 'bg-transparent text-[#827472]'
-                            }`}
-                          >
-                            {isCurrent ? 'Active' : isCompleted ? 'Completed' : `Step ${idx + 1}`}
+                          <span className="text-[10px] font-medium uppercase tracking-wider tabular-nums">
+                            {isCurrent ? 'Active' : isCompleted ? 'Done' : `0${idx + 1}`}
                           </span>
                         </div>
 
                         <div>
                           <p
-                            className={`font-serif font-bold text-xs ${
-                              isCurrent ? 'text-white' : isCompleted ? 'text-emerald-950' : 'text-[#504442]'
+                            className={`font-serif text-sm ${
+                              isCurrent ? 'text-[#fcfbf7]' : isCompleted ? 'text-emerald-950' : 'text-[#4a3f37]'
                             }`}
                           >
                             {stg.label}
                           </p>
                           <p
-                            className={`text-[10px] mt-0.5 leading-snug ${
-                              isCurrent ? 'text-[#d3c3c0]' : isCompleted ? 'text-emerald-800' : 'text-[#827472]'
+                            className={`text-[11px] mt-0.5 leading-snug ${
+                              isCurrent ? 'text-[#c5a880]' : isCompleted ? 'text-emerald-800' : 'text-[#8c827a]'
                             }`}
                           >
                             {stg.sub}
@@ -428,18 +404,20 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
               </div>
             )}
 
-            {/* Courier Dispatch & Air Waybill Info */}
-            <div className="bg-[#faf2f0] rounded-xl p-4 border border-[#d3c3c0] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            {/* Courier Info */}
+            <div className="bg-[#f8f5ee] p-4 border border-[#c5a880]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#271310] text-[#feca4d] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 bg-[#140d09] text-[#c5a880] flex items-center justify-center flex-shrink-0">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#827472] uppercase font-bold block">Courier Partner & Dispatch</span>
-                  <p className="text-xs font-bold text-[#271310]">
+                  <span className="text-[10px] text-[#8c827a] uppercase tracking-wider block">
+                    Courier Partner & Dispatch
+                  </span>
+                  <p className="text-xs font-medium text-[#140d09]">
                     {verifiedOrder.courierPartner || (verifiedOrder.shippingType === 'express' ? 'BlueDart Air Express' : 'Delhivery Surface')}
                   </p>
-                  <p className="text-[11px] font-mono text-[#785a00]">
+                  <p className="text-[11px] font-mono text-[#9c7e54] tabular-nums">
                     AWB Tracking: {verifiedOrder.trackingNumber || 'Pending Courier Scan'}
                   </p>
                 </div>
@@ -449,69 +427,70 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCopyTrackingNumber(verifiedOrder.trackingNumber!)}
-                  className="px-3 py-1.5 rounded-lg border border-[#d3c3c0] bg-white hover:bg-[#faf2f0] text-[#271310] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 border border-[#c5a880]/40 bg-white hover:bg-[#fcfbf7] text-[#140d09] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   {copiedTracking ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-emerald-700" />
+                      <span className="text-emerald-800">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#785a00]" />
-                      <span>Copy Tracking AWB</span>
+                      <Copy className="w-3.5 h-3.5 text-[#9c7e54]" />
+                      <span>Copy AWB</span>
                     </>
                   )}
                 </button>
               )}
             </div>
 
-            {/* Delivery Address & Package Items Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-              {/* Shipping Address */}
-              <div className="bg-[#faf2f0]/60 p-4 rounded-xl border border-[#d3c3c0]/60 space-y-2">
-                <div className="flex items-center gap-1.5 text-[#785a00] font-bold text-xs uppercase tracking-wider">
+            {/* Destination & Items Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+              <div className="bg-[#f8f5ee] p-5 border border-[#c5a880]/25 space-y-2">
+                <div className="flex items-center gap-1.5 text-[#9c7e54] font-medium text-[11px] uppercase tracking-[0.16em]">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Destination Address</span>
                 </div>
-                <p className="font-bold text-xs text-[#271310]">{verifiedOrder.customerName}</p>
-                <p className="text-xs text-[#504442] leading-relaxed">
+                <p className="font-medium text-xs text-[#140d09]">{verifiedOrder.customerName}</p>
+                <p className="text-xs text-[#4a3f37] font-light leading-relaxed">
                   {verifiedOrder.shippingAddress}, {verifiedOrder.cityPincode}
                 </p>
-                <div className="text-[11px] text-[#827472] pt-1 space-y-0.5">
-                  <p>Contact Phone: {verifiedOrder.customerPhone}</p>
-                  <p>Confirmation Email: {verifiedOrder.customerEmail}</p>
+                <div className="text-[11px] text-[#6e635d] pt-1 space-y-0.5 tabular-nums">
+                  <p>Phone: {verifiedOrder.customerPhone}</p>
+                  <p>Email: {verifiedOrder.customerEmail}</p>
                 </div>
                 {verifiedOrder.giftMessage && (
-                  <div className="mt-2 p-2 rounded bg-white border border-[#d3c3c0] text-[11px] text-[#785a00] italic">
-                    " {verifiedOrder.giftMessage} "
+                  <div className="mt-2 p-2.5 bg-white border border-[#c5a880]/25 text-[11px] text-[#9c7e54] italic">
+                    &ldquo;{verifiedOrder.giftMessage}&rdquo;
                   </div>
                 )}
               </div>
 
-              {/* Package Items & Payment */}
-              <div className="bg-[#faf2f0]/60 p-4 rounded-xl border border-[#d3c3c0]/60 space-y-2 flex flex-col justify-between">
+              <div className="bg-[#f8f5ee] p-5 border border-[#c5a880]/25 space-y-3 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-[#785a00] font-bold text-xs uppercase tracking-wider pb-1">
+                  <div className="flex items-center justify-between text-[#9c7e54] font-medium text-[11px] uppercase tracking-[0.16em] pb-2">
                     <div className="flex items-center gap-1.5">
                       <Coffee className="w-3.5 h-3.5" />
-                      <span>Package Items</span>
+                      <span>Order Items</span>
                     </div>
-                    <span className="text-[10px] text-[#827472]">({verifiedOrder.items?.length || 0} items)</span>
+                    <span className="text-[10px] text-[#6e635d] tabular-nums">
+                      ({verifiedOrder.items?.length || 0} items)
+                    </span>
                   </div>
 
-                  <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                  <div className="space-y-2 max-h-36 overflow-y-auto pr-1">
                     {verifiedOrder.items?.map((item) => (
-                      <div key={item.id} className="flex justify-between items-center text-xs py-1 border-b border-[#f4ecea] last:border-0">
+                      <div key={item.id} className="flex justify-between items-center text-xs py-1 border-b border-[#c5a880]/15 last:border-0">
                         <div className="min-w-0 pr-2">
-                          <span className="text-[#271310] font-medium block truncate">
+                          <span className="text-[#140d09] font-medium block truncate tabular-nums">
                             {item.quantity}x {item.name}
                           </span>
-                          <span className="text-[10px] text-[#827472] block">
-                            {item.selectedSize} {item.selectedGrind ? `• ${item.selectedGrind}` : ''}
+                          <span className="text-[10px] text-[#6e635d] block">
+                            {item.selectedSize}
+                            {item.selectedGrind ? ` · ${item.selectedGrind}` : ''}
                           </span>
                         </div>
-                        <span className="font-mono font-bold text-[#785a00] text-xs whitespace-nowrap">
+                        <span className="font-mono font-medium text-[#140d09] text-xs whitespace-nowrap tabular-nums">
                           {formatPrice(item.unitPriceINR * item.quantity, currency)}
                         </span>
                       </div>
@@ -519,14 +498,14 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#d3c3c0]/50 flex items-center justify-between text-xs">
+                <div className="pt-2 border-t border-[#c5a880]/25 flex items-center justify-between text-xs tabular-nums">
                   <div>
-                    <span className="text-[10px] text-[#827472] block">Payment Method</span>
-                    <span className="font-semibold text-[#271310]">{verifiedOrder.paymentMethod}</span>
+                    <span className="text-[10px] text-[#6e635d] block">Payment Method</span>
+                    <span className="font-medium text-[#140d09]">{verifiedOrder.paymentMethod}</span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-[#827472] block">Total Amount</span>
-                    <span className="font-serif font-bold text-sm text-[#785a00]">
+                    <span className="text-[10px] text-[#6e635d] block">Total Amount</span>
+                    <span className="font-serif font-medium text-base text-[#140d09]">
                       {formatPrice(verifiedOrder.finalTotalINR, currency)}
                     </span>
                   </div>
@@ -534,13 +513,12 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
               </div>
             </div>
 
-            {/* Support Desk Notice */}
-            <div className="bg-white p-3.5 rounded-xl border border-[#d3c3c0]/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-[#504442]">
-                <Mail className="w-4 h-4 text-[#785a00] flex-shrink-0" />
+            <div className="bg-white p-4 border border-[#c5a880]/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-[#4a3f37]">
+                <Mail className="w-4 h-4 text-[#9c7e54] flex-shrink-0" />
                 <span>
-                  Questions about courier delivery or order dispatch? Contact{' '}
-                  <strong className="text-[#271310] font-medium">mritunjay.bhardwaj@caphevietnam.in</strong>
+                  Questions about dispatch? Contact{' '}
+                  <strong className="text-[#140d09] font-medium">mritunjay.bhardwaj@caphevietnam.in</strong>
                 </span>
               </div>
               <button
@@ -551,7 +529,7 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
                   setContactInput('');
                   setHasSearched(false);
                 }}
-                className="text-[#785a00] hover:text-[#271310] font-semibold text-xs underline cursor-pointer self-end sm:self-auto"
+                className="text-[#9c7e54] hover:text-[#140d09] font-medium text-xs underline cursor-pointer self-end sm:self-auto"
               >
                 Track Another Order
               </button>
@@ -559,11 +537,11 @@ export const TrackOrderPage: React.FC<TrackOrderPageProps> = ({
           </div>
         </div>
       ) : hasSearched && !searchError ? (
-        <div className="text-center py-10 bg-white rounded-2xl border border-[#d3c3c0] p-6 space-y-3">
-          <Package className="w-10 h-10 text-[#827472] mx-auto" />
-          <h3 className="font-serif font-bold text-base text-[#271310]">No Order Record Found</h3>
-          <p className="text-xs text-[#504442] max-w-sm mx-auto">
-            Please make sure both the Order ID and contact details match the details provided during order checkout.
+        <div className="text-center py-12 bg-white border border-[#c5a880]/30 p-6 space-y-3">
+          <Package className="w-10 h-10 text-[#9c7e54] mx-auto stroke-[1.5]" />
+          <h3 className="font-serif text-lg text-[#140d09]">No Order Record Found</h3>
+          <p className="text-xs text-[#5e524b] font-light max-w-sm mx-auto">
+            Please ensure both your Order ID and checkout contact details match accurately.
           </p>
         </div>
       ) : null}

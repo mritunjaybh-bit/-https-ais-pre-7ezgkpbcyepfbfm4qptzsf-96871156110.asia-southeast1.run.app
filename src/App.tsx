@@ -11,21 +11,32 @@ import {
   CartItem,
   PlacedOrder,
   OrderState,
-  ProductCategory,
   BlogPost,
-  SiteSettings
+  SiteSettings,
+  ProductReview,
 } from './types';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
+import {
+  BrandIntroductionSection,
+  WhyCaPheSection,
+  CaPheExperienceSection,
+  VietnameseStoryTeaser,
+  BestsellersSection,
+  GiftingDiscoverySection,
+  CustomerTrustSection,
+  NewsletterSection,
+} from './components/HomeSections';
 import { ProductCatalogSection } from './components/ProductCatalogSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { BrewRecipeModal } from './components/BrewRecipeModal';
-import { PhinBrewStudio } from './components/PhinBrewStudio';
 import { FlavorMatcher } from './components/FlavorMatcher';
 import { HeritageStory } from './components/HeritageStory';
 import { BlogListingPage } from './components/BlogListingPage';
 import { BlogPostPage } from './components/BlogPostPage';
+import { BlogSEO } from './components/BlogSEO';
 import { ProductDetailPage } from './components/ProductDetailPage';
+import { CartDrawer } from './components/CartDrawer';
 import { OnePageCheckout } from './components/OnePageCheckout';
 import { TrackOrderPage } from './components/TrackOrderPage';
 import { AdminPortal } from './components/AdminPortal';
@@ -35,30 +46,39 @@ import { CircleTermsPage } from './components/CircleTermsPage';
 import { LegalPagesModal, LegalDocType } from './components/LegalPagesModal';
 import { CookieConsent } from './components/CookieConsent';
 import { PreOrderModal } from './components/PreOrderModal';
+import { WaitlistModal } from './components/WaitlistModal';
 import { Footer } from './components/Footer';
 import { PartnerPage } from './components/PartnerPage';
 import { CoffeeMasterChat } from './components/CoffeeMasterChat';
-import { EmailCaptureModal } from './components/EmailCaptureModal';
 import { CheckCircle2, X } from 'lucide-react';
 import { getAllOrders, saveOrder, updateOrderStatus as updateStoredOrderStatus } from './utils/orderStorage';
 import { getBlogPostBySlug } from './data/blogPosts';
-import { getProductById } from './data/coffeeData';
+import { PRODUCT_ITEMS, fetchLiveProducts, getProductById } from './data/coffeeData';
 import { trackPageView, trackAddToCart, trackInitiateCheckout, trackPurchase } from './utils/metaPixel';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('shop');
   const [currency, setCurrency] = useState<Currency>('INR');
+  const [products, setProducts] = useState<ProductItem[]>(PRODUCT_ITEMS);
+  const [reviews, setReviews] = useState<ProductReview[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [recipeModalProduct, setRecipeModalProduct] = useState<ProductItem | null>(null);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
   const [siteSettings, setSiteSettings] = useState<SiteSettings | undefined>(undefined);
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState<boolean>(false);
   const [legalModal, setLegalModal] = useState<{ isOpen: boolean; doc: LegalDocType }>({
     isOpen: false,
     doc: 'privacy',
   });
   const [preOrderProduct, setPreOrderProduct] = useState<ProductItem | null>(null);
+  const [waitlistModalState, setWaitlistModalState] = useState<{
+    isOpen: boolean;
+    product: ProductItem | null;
+  }>({
+    isOpen: false,
+    product: null,
+  });
 
-  // Initial cart starts empty
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
   const [trackingOrderId, setTrackingOrderId] = useState<string | undefined>(undefined);
@@ -88,12 +108,10 @@ export default function App() {
     emailMessage?: string;
   } | null>(null);
 
-  // Cart total calculations
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const cartTotalINR = cartItems.reduce((sum, item) => sum + item.unitPriceINR * item.quantity, 0);
   const activeOrdersCount = orders.filter((o) => o.status !== 'Delivered').length;
 
-  // Add Item to Cart
   const handleAddToCart = (newItem: CartItem) => {
     setCartItems((prev) => {
       const existingIdx = prev.findIndex(
@@ -111,7 +129,6 @@ export default function App() {
       return [...prev, newItem];
     });
 
-    // Track Meta Pixel AddToCart event
     trackAddToCart({
       id: newItem.productId || newItem.id,
       name: newItem.name,
@@ -122,10 +139,9 @@ export default function App() {
     });
   };
 
-  // Quick Add for product catalog
   const handleQuickAddProduct = (item: ProductItem) => {
     const defaultSizeObj = item.availableSizes[0];
-    const defaultSize = defaultSizeObj ? defaultSizeObj.size : '250g Valve Pouch';
+    const defaultSize = defaultSizeObj ? defaultSizeObj.size : 'Box of 20 Sachets';
     const unitPrice = defaultSizeObj
       ? Math.round(item.basePriceINR * defaultSizeObj.priceMultiplier)
       : item.basePriceINR;
@@ -144,10 +160,9 @@ export default function App() {
       category: item.category,
     };
     handleAddToCart(cartItem);
-    handleSelectTab('checkout');
+    setIsCartDrawerOpen(true);
   };
 
-  // Update Item Quantity
   const handleUpdateQuantity = (id: string, delta: number) => {
     setCartItems((prev) =>
       prev
@@ -162,12 +177,10 @@ export default function App() {
     );
   };
 
-  // Remove Item
   const handleRemoveItem = (id: string) => {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  // Checkout submission
   const handleCheckout = (details: {
     orderId?: string;
     shippingType: 'standard' | 'express' | 'same-day';
@@ -187,7 +200,7 @@ export default function App() {
     items?: CartItem[];
   }) => {
     const orderId = details.orderId || `CP-${Math.floor(100000 + Math.random() * 900000)}`;
-    const finalItems = (details.items && details.items.length > 0) ? details.items : [...cartItems];
+    const finalItems = details.items && details.items.length > 0 ? details.items : [...cartItems];
     const newPlacedOrder: PlacedOrder = {
       orderId,
       ...details,
@@ -195,8 +208,11 @@ export default function App() {
       createdAt: (details as any).createdAt || Date.now(),
       timestamp: (details as any).timestamp || new Date().toISOString(),
       status: (details as any).status || 'Order Placed & Processing',
-      courierPartner: (details as any).courierPartner || (details.shippingType === 'express' ? 'BlueDart Air Express' : 'Delhivery Surface'),
-      trackingNumber: (details as any).trackingNumber || `BD-EXP-${Math.floor(10000000 + Math.random() * 90000000)}`,
+      courierPartner:
+        (details as any).courierPartner ||
+        (details.shippingType === 'express' ? 'BlueDart Air Express' : 'Delhivery Surface'),
+      trackingNumber:
+        (details as any).trackingNumber || `BD-EXP-${Math.floor(10000000 + Math.random() * 90000000)}`,
       paymentStatus: details.paymentStatus || 'paid',
       paymentId: details.paymentId,
       paymentMethod: details.paymentMethod || 'Razorpay Online (UPI/Cards)',
@@ -204,10 +220,8 @@ export default function App() {
       emailMessage: details.emailMessage,
     };
 
-    // Save order in persistent storage database
     saveOrder(newPlacedOrder);
 
-    // Track Meta Pixel Purchase Event
     trackPurchase({
       orderId,
       total: newPlacedOrder.finalTotalINR,
@@ -216,6 +230,7 @@ export default function App() {
     });
 
     setOrders((prev) => [newPlacedOrder, ...prev.filter((o) => o.orderId !== orderId)]);
+    setIsCartDrawerOpen(false);
     setConfirmedOrder({
       ...newPlacedOrder,
       items: finalItems,
@@ -231,14 +246,10 @@ export default function App() {
     }
   };
 
-  // Tab navigation handler with URL pushState
   const handleSelectTab = (tab: ActiveTab) => {
     setActiveTab(tab);
-
-    // Track Meta Pixel PageView on tab change
     trackPageView(tab);
 
-    // Track Meta Pixel InitiateCheckout when navigating to checkout
     if (tab === 'checkout' && cartItems.length > 0) {
       trackInitiateCheckout({
         items: cartItems,
@@ -257,10 +268,18 @@ export default function App() {
       } else if (tab === 'blog') {
         setSelectedBlogPost(null);
         window.history.pushState({}, '', '/blog');
+      } else if (tab === 'originals') {
+        window.history.pushState({}, '', '/originals');
+      } else if (tab === 'signatures') {
+        window.history.pushState({}, '', '/signatures');
+      } else if (tab === 'discovery') {
+        window.history.pushState({}, '', '/discovery');
       } else if (tab === 'flavoured') {
         window.history.pushState({}, '', '/flavoured');
       } else if (tab === 'instant') {
         window.history.pushState({}, '', '/instant');
+      } else if (tab === 'heritage') {
+        window.history.pushState({}, '', '/heritage');
       } else if (tab === 'brew-studio') {
         window.history.pushState({}, '', '/brew-studio');
       } else if (tab === 'flavor-matcher') {
@@ -284,7 +303,6 @@ export default function App() {
     }
   };
 
-  // Dedicated product page navigation with clean URL
   const handleSelectProduct = (product: ProductItem) => {
     setSelectedProduct(product);
     setActiveTab('product-detail');
@@ -298,7 +316,6 @@ export default function App() {
     }
   };
 
-  // Dedicated blog post navigation with clean slug URL
   const handleSelectBlogPost = (post: BlogPost) => {
     setSelectedBlogPost(post);
     setActiveTab('blog-post');
@@ -312,7 +329,6 @@ export default function App() {
     }
   };
 
-  // Fetch siteSettings on mount and keep updated
   useEffect(() => {
     fetch('/api/products')
       .then((r) => r.json())
@@ -320,15 +336,29 @@ export default function App() {
         if (data?.siteSettings) {
           setSiteSettings(data.siteSettings);
         }
+        if (Array.isArray(data?.reviews)) {
+          setReviews(data.reviews);
+        }
       })
       .catch(() => {});
+
+    fetchLiveProducts().then((live) => {
+      if (Array.isArray(live) && live.length > 0) {
+        setProducts(live);
+      }
+    });
 
     const handleSettingsUpdated = (e: any) => {
       if (e?.detail) setSiteSettings(e.detail);
     };
+    const handleProductsUpdated = (e: CustomEvent<ProductItem[]>) => {
+      if (Array.isArray(e.detail) && e.detail.length > 0) {
+        setProducts(e.detail);
+      }
+    };
     window.addEventListener('caphe_site_settings_updated', handleSettingsUpdated as EventListener);
+    window.addEventListener('caphe_products_updated', handleProductsUpdated as EventListener);
 
-    // Reset any cart saved in the browser from earlier testing
     try {
       localStorage.removeItem('caphe_cart');
       localStorage.removeItem('caphe_cart_v1');
@@ -342,10 +372,10 @@ export default function App() {
 
     return () => {
       window.removeEventListener('caphe_site_settings_updated', handleSettingsUpdated as EventListener);
+      window.removeEventListener('caphe_products_updated', handleProductsUpdated as EventListener);
     };
   }, []);
 
-  // Listen to browser URL routing
   useEffect(() => {
     const handleUrlRoute = () => {
       try {
@@ -362,7 +392,6 @@ export default function App() {
           search.get('email') ||
           search.get('phone');
 
-        // Private Admin Portal & Setup Routes (accessible only via direct URL)
         if (
           path === '/admin' ||
           path.startsWith('/admin') ||
@@ -377,7 +406,6 @@ export default function App() {
           return;
         }
 
-        // Cà Phê Circle Loyalty Program
         if (path === '/circle' || path.startsWith('/circle') || path === '/rewards' || path === '/loyalty') {
           setActiveTab('circle');
           return;
@@ -387,13 +415,11 @@ export default function App() {
           return;
         }
 
-        // Partner with us page
         if (path === '/partner' || path.startsWith('/partner') || path === '/suppliers' || path === '/b2b') {
           setActiveTab('partner');
           return;
         }
 
-        // Direct Legal Policies
         if (path === '/privacy' || path === '/privacy-policy') {
           setLegalModal({ isOpen: true, doc: 'privacy' });
           return;
@@ -419,11 +445,10 @@ export default function App() {
           return;
         }
         if (path === '/about' || path === '/story') {
-          setLegalModal({ isOpen: true, doc: 'about' });
+          setActiveTab('heritage');
           return;
         }
 
-        // Dedicated product page route (/product/{id} or /item/{id})
         if (path.startsWith('/product/') || path.startsWith('/item/')) {
           const match = path.match(/^\/(?:product|item)\/([^/]+)/i);
           if (match && match[1]) {
@@ -440,23 +465,43 @@ export default function App() {
           return;
         }
 
-        // Catalog navigation
+        if (path === '/originals' || path.startsWith('/originals')) {
+          setActiveTab('originals');
+          return;
+        }
+        if (path === '/instant' || path.startsWith('/instant')) {
+          setActiveTab('instant');
+          return;
+        }
+        if (path === '/signatures' || path.startsWith('/signatures')) {
+          setActiveTab('signatures');
+          return;
+        }
         if (
-          path === '/instant' ||
-          path.startsWith('/instant') ||
           path === '/flavoured' ||
           path === '/flavored' ||
           path.startsWith('/flavoured') ||
-          path.startsWith('/flavored') ||
-          path === '/brew-studio' ||
-          path === '/brew' ||
-          path.startsWith('/brew')
+          path.startsWith('/flavored')
         ) {
+          setActiveTab('flavoured');
+          return;
+        }
+        if (path === '/discovery' || path.startsWith('/discovery')) {
+          setActiveTab('discovery');
+          return;
+        }
+        if (path === '/shop' || path.startsWith('/shop')) {
           setActiveTab('shop');
           return;
         }
 
-        if (path === '/taste-matcher' || path === '/flavor-matcher' || path === '/matcher' || path.startsWith('/taste-matcher') || path.startsWith('/flavor-matcher')) {
+        if (
+          path === '/taste-matcher' ||
+          path === '/flavor-matcher' ||
+          path === '/matcher' ||
+          path.startsWith('/taste-matcher') ||
+          path.startsWith('/flavor-matcher')
+        ) {
           setActiveTab('flavor-matcher');
           return;
         }
@@ -556,7 +601,6 @@ export default function App() {
     }
   };
 
-  // Update status (Admin / Portal Owner only)
   const handleUpdateOrderStatus = (orderId: string, newStatus: OrderState) => {
     updateStoredOrderStatus(orderId, newStatus);
     setOrders((prev) =>
@@ -564,10 +608,40 @@ export default function App() {
     );
   };
 
-  // Dedicated Owner & Staff Admin Portal Interface (100% separate from customer storefront)
+  const collectionBannerMeta = (() => {
+    if (activeTab === 'originals' || activeTab === 'instant') {
+      return {
+        category: 'originals' as const,
+        eyebrow: 'Collection 01',
+        title: 'Vietnamese Originals',
+        description:
+          'Classic Vietnamese 3-in-1 Instant Coffee and Pure Vietnamese Instant Black Coffee formats crafted for everyday clarity.',
+      };
+    }
+    if (activeTab === 'signatures' || activeTab === 'flavoured') {
+      return {
+        category: 'signatures' as const,
+        eyebrow: 'Collection 02',
+        title: 'Signature Flavours',
+        description:
+          'Coconut Coffee, Chocolate Coffee, and crisp Iced Mocha crafted around Vietnamese café flavour traditions.',
+      };
+    }
+    if (activeTab === 'discovery') {
+      return {
+        category: 'discovery' as const,
+        eyebrow: 'Collection 03',
+        title: 'Discovery Collection',
+        description:
+          'Curated tasting boxes featuring assorted Vietnamese flavours for first-time exploration, travel, and gifting.',
+      };
+    }
+    return null;
+  })();
+
   if (activeTab === 'admin') {
     return (
-      <div className="min-h-screen bg-[#180e0c] text-[#f5ebe6] w-full flex flex-col font-sans selection:bg-[#feca4d] selection:text-[#271310]">
+      <div className="min-h-screen bg-[#180e0c] text-[#f5ebe6] w-full flex flex-col font-sans selection:bg-[#c5a880] selection:text-[#140d09]">
         <AdminPortal
           currency={currency}
           onBackToShop={() => handleSelectTab('shop')}
@@ -580,38 +654,48 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fcfbf7] text-[#140d09] w-full max-w-full overflow-x-hidden selection:bg-[#c5a880]/30 selection:text-[#140d09]">
-        {/* Top Header */}
-        <Header
-          activeTab={activeTab}
-          setActiveTab={handleSelectTab}
-          currency={currency}
-          setCurrency={setCurrency}
-          cartCount={cartCount}
-          cartTotalINR={cartTotalINR}
-          onOpenCart={() => handleSelectTab('checkout')}
-          onOpenMatcher={() => handleSelectTab('flavor-matcher')}
-          onOpenTracker={() => handleTrackOrder()}
-          activeOrdersCount={activeOrdersCount}
-          siteSettings={siteSettings}
-        />
+      {/* Dynamic Metadata & Structured Schema */}
+      <BlogSEO
+        post={selectedBlogPost || undefined}
+        isListing={activeTab === 'blog'}
+        activeTab={activeTab}
+        product={activeTab === 'product-detail' ? selectedProduct : null}
+        siteSettings={siteSettings}
+      />
 
-      {/* On-Page Success Banner: Customer-Friendly Confirmation */}
+      {/* Header */}
+      <Header
+        activeTab={activeTab}
+        setActiveTab={handleSelectTab}
+        currency={currency}
+        setCurrency={setCurrency}
+        cartCount={cartCount}
+        cartTotalINR={cartTotalINR}
+        onOpenCart={() => setIsCartDrawerOpen(true)}
+        onOpenMatcher={() => handleSelectTab('flavor-matcher')}
+        onOpenTracker={() => handleTrackOrder()}
+        onOpenContact={() => setLegalModal({ isOpen: true, doc: 'contact' })}
+        activeOrdersCount={activeOrdersCount}
+        siteSettings={siteSettings}
+      />
+
+      {/* Order Placed Toast Banner */}
       {emailAlert?.show && (
-        <div className="bg-emerald-800 text-white px-4 py-3 border-b border-emerald-900 shadow-md relative z-30 transition-all w-full max-w-full overflow-hidden">
+        <div className="bg-emerald-900 text-white px-4 py-3 border-b border-emerald-950 relative z-30 w-full max-w-full overflow-hidden">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-3">
-              <div className="w-7 h-7 rounded-full bg-emerald-700 flex items-center justify-center flex-shrink-0 text-emerald-200">
+              <div className="w-7 h-7 bg-emerald-800 flex items-center justify-center flex-shrink-0 text-emerald-200">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <div className="text-xs">
-                <p className="font-bold text-white flex items-center gap-1.5">
-                  <span>Your order has been placed successfully!</span>
-                  <span className="bg-emerald-900/80 px-2 py-0.5 rounded text-[10px] font-mono text-emerald-200">
+                <p className="font-medium text-white flex items-center gap-2">
+                  <span>Your order has been placed successfully</span>
+                  <span className="bg-emerald-950/80 px-2 py-0.5 text-[10px] font-mono text-emerald-200 tabular-nums">
                     {emailAlert.orderId}
                   </span>
                 </p>
                 <p className="text-[11px] text-emerald-100">
-                  A confirmation email with your order summary has been sent to <span className="underline font-mono">{emailAlert.customerEmail}</span>.
+                  Confirmation email sent to <span className="underline font-mono">{emailAlert.customerEmail}</span>.
                 </p>
               </div>
             </div>
@@ -622,14 +706,14 @@ export default function App() {
                   e.preventDefault();
                   handleTrackOrder(emailAlert.orderId, emailAlert.customerEmail);
                 }}
-                className="text-[11px] font-bold bg-white text-emerald-900 px-3 py-1 rounded-md hover:bg-emerald-50 transition-colors shadow-2xs cursor-pointer flex items-center gap-1"
+                className="text-[11px] font-medium bg-white text-emerald-950 px-3 py-1.5 hover:bg-emerald-50 transition-colors cursor-pointer"
               >
                 Track Your Order
               </a>
               <button
                 type="button"
                 onClick={() => setEmailAlert(null)}
-                className="text-emerald-300 hover:text-white p-1 transition-colors cursor-pointer"
+                className="text-emerald-200 hover:text-white p-1 transition-colors cursor-pointer"
                 title="Dismiss"
               >
                 <X className="w-4 h-4" />
@@ -639,26 +723,99 @@ export default function App() {
         </div>
       )}
 
-      {/* Main Dynamic View Content */}
+      {/* Main Content */}
       <main className="flex-1">
-        {/* Hero Banner displayed on Shop Tab */}
+        {/* Exact 10-Section Homepage Architecture */}
         {activeTab === 'shop' && (
-          <HeroBanner
-            onSelectTab={handleSelectTab}
-            onOpenMatcher={() => handleSelectTab('flavor-matcher')}
-          />
+          <>
+            {/* Section 1: Hero */}
+            <HeroBanner
+              onSelectTab={handleSelectTab}
+              onOpenMatcher={() => handleSelectTab('flavor-matcher')}
+            />
+
+            {/* Section 2: Brand Introduction */}
+            <BrandIntroductionSection />
+
+            {/* Section 3: Shop by Collection & Full Planned Range */}
+            <ProductCatalogSection
+              currency={currency}
+              onOpenProductModal={handleSelectProduct}
+              onOpenRecipeModal={(prod) => setRecipeModalProduct(prod)}
+              onOpenPreOrderModal={(prod) => setPreOrderProduct(prod)}
+              onAddToCart={(item) => {
+                handleAddToCart(item);
+                setIsCartDrawerOpen(true);
+              }}
+              onSelectTab={handleSelectTab}
+              siteSettings={siteSettings}
+              initialCategory="all"
+            />
+
+            {/* Section 4: Why Cà Phê? */}
+            <WhyCaPheSection />
+
+            {/* Section 5: The Cà Phê Experience */}
+            <CaPheExperienceSection />
+
+            {/* Section 6: Our Vietnamese Story */}
+            <VietnameseStoryTeaser onSelectTab={handleSelectTab} />
+
+            {/* Section 7: Bestsellers / Signature Range */}
+            <BestsellersSection
+              products={products}
+              currency={currency}
+              siteSettings={siteSettings}
+              onOpenProductModal={handleSelectProduct}
+              onOpenWaitlist={(prod) => setWaitlistModalState({ isOpen: true, product: prod })}
+              onAddToCart={handleQuickAddProduct}
+            />
+
+            {/* Section 8: Gifting & Discovery */}
+            <GiftingDiscoverySection onSelectTab={handleSelectTab} />
+
+            {/* Section 9: Customer Trust */}
+            <CustomerTrustSection
+              reviews={reviews}
+              onJoinWaitlist={() => setWaitlistModalState({ isOpen: true, product: null })}
+            />
+
+            {/* Section 10: Newsletter */}
+            <NewsletterSection />
+          </>
         )}
 
-        {/* Tab 1: Shop The Collection (Unified 5 Planned Products in Waitlist Mode) */}
-        {(activeTab === 'shop' || activeTab === 'flavoured' || activeTab === 'instant') && (
-          <ProductCatalogSection
-            currency={currency}
-            onOpenProductModal={handleSelectProduct}
-            onOpenRecipeModal={(prod) => setRecipeModalProduct(prod)}
-            onOpenPreOrderModal={(prod) => setPreOrderProduct(prod)}
-            onAddToCart={handleAddToCart}
-            siteSettings={siteSettings}
-          />
+        {/* Dedicated Collection Views */}
+        {collectionBannerMeta && (
+          <>
+            <section className="w-full bg-[#140d09] text-[#fcfbf7] py-14 sm:py-16 border-b border-[#c5a880]/25">
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3">
+                <span className="text-[11px] uppercase tracking-[0.25em] text-[#c5a880] block">
+                  {collectionBannerMeta.eyebrow}
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-serif font-normal text-[#fcfbf7]">
+                  {collectionBannerMeta.title}
+                </h1>
+                <p className="text-xs sm:text-sm text-[#d7cfc7] font-light max-w-xl mx-auto leading-relaxed">
+                  {collectionBannerMeta.description}
+                </p>
+              </div>
+            </section>
+
+            <ProductCatalogSection
+              currency={currency}
+              onOpenProductModal={handleSelectProduct}
+              onOpenRecipeModal={(prod) => setRecipeModalProduct(prod)}
+              onOpenPreOrderModal={(prod) => setPreOrderProduct(prod)}
+              onAddToCart={(item) => {
+                handleAddToCart(item);
+                setIsCartDrawerOpen(true);
+              }}
+              onSelectTab={handleSelectTab}
+              siteSettings={siteSettings}
+              initialCategory={collectionBannerMeta.category}
+            />
+          </>
         )}
 
         {/* Dedicated Product Detail Page */}
@@ -666,7 +823,10 @@ export default function App() {
           <ProductDetailPage
             product={selectedProduct}
             currency={currency}
-            onAddToCart={handleAddToCart}
+            onAddToCart={(cartItem) => {
+              handleAddToCart(cartItem);
+              setIsCartDrawerOpen(true);
+            }}
             onBuyNow={(cartItem) => {
               handleAddToCart(cartItem);
               handleSelectTab('checkout');
@@ -674,11 +834,13 @@ export default function App() {
             onBackToShop={() => handleSelectTab('shop')}
             onSelectRelatedProduct={handleSelectProduct}
             onOpenBrewStudio={() => handleSelectTab('heritage')}
+            onOpenLegalDoc={(doc) => setLegalModal({ isOpen: true, doc })}
             siteSettings={siteSettings}
+            reviews={reviews}
           />
         )}
 
-        {/* Tab 5: Taste Matcher Quiz */}
+        {/* Taste Matcher Quiz */}
         {activeTab === 'flavor-matcher' && (
           <FlavorMatcher
             currency={currency}
@@ -687,7 +849,7 @@ export default function App() {
           />
         )}
 
-        {/* Tab 6: Origin Heritage, Brewing Guides & Direct Trade */}
+        {/* Our Story & Vietnamese Coffee Heritage */}
         {activeTab === 'heritage' && (
           <HeritageStory
             currency={currency}
@@ -696,7 +858,7 @@ export default function App() {
           />
         )}
 
-        {/* Tab 7: The Cà Phê Journal - Blog Articles Listing */}
+        {/* Journal Listing */}
         {activeTab === 'blog' && (
           <BlogListingPage
             onSelectPost={handleSelectBlogPost}
@@ -704,7 +866,7 @@ export default function App() {
           />
         )}
 
-        {/* Tab 8: Individual Blog Post Page Template */}
+        {/* Individual Blog Post */}
         {activeTab === 'blog-post' && selectedBlogPost && (
           <BlogPostPage
             post={selectedBlogPost}
@@ -714,7 +876,7 @@ export default function App() {
           />
         )}
 
-        {/* Tab 9: Continuous One-Page Checkout */}
+        {/* Express One-Page Checkout */}
         {activeTab === 'checkout' && (
           <OnePageCheckout
             items={cartItems}
@@ -724,10 +886,11 @@ export default function App() {
             onBackToShop={() => handleSelectTab('shop')}
             onOrderPlaced={handleCheckout}
             siteSettings={siteSettings}
+            onOpenLegalDoc={(doc) => setLegalModal({ isOpen: true, doc })}
           />
         )}
 
-        {/* Tab 10: Cà Phê Circle Loyalty Experience */}
+        {/* Cà Phê Circle Loyalty */}
         {activeTab === 'circle' && (
           <CirclePage
             onBackToShop={() => handleSelectTab('shop')}
@@ -735,7 +898,6 @@ export default function App() {
           />
         )}
 
-        {/* Tab 11: Cà Phê Circle Legal Terms & Rules */}
         {activeTab === 'circle-terms' && (
           <CircleTermsPage
             onBackToCircle={() => handleSelectTab('circle')}
@@ -743,7 +905,7 @@ export default function App() {
           />
         )}
 
-        {/* Tab 12: Customer Read-Only Tracking Page (Requires Order ID + Contact Verification) */}
+        {/* Read-Only Order Tracking */}
         {activeTab === 'track-order' && (
           <TrackOrderPage
             currency={currency}
@@ -753,7 +915,7 @@ export default function App() {
           />
         )}
 
-        {/* Tab 13: Partner with Cà Phê */}
+        {/* Partner Inquiries */}
         {activeTab === 'partner' && (
           <PartnerPage
             siteSettings={siteSettings}
@@ -762,7 +924,21 @@ export default function App() {
         )}
       </main>
 
-      {/* Product Detail & Grind/Size Selector Modal (Only active if not on dedicated product-detail page) */}
+      {/* Slide-out Shopping Cart Drawer */}
+      <CartDrawer
+        isOpen={isCartDrawerOpen}
+        onClose={() => setIsCartDrawerOpen(false)}
+        items={cartItems}
+        currency={currency}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveItem={handleRemoveItem}
+        onCheckout={handleCheckout}
+        siteSettings={siteSettings}
+        onOpenFullCheckout={() => handleSelectTab('checkout')}
+        onOpenWaitlist={() => setWaitlistModalState({ isOpen: true, product: null })}
+      />
+
+      {/* Product Detail Quick View Modal */}
       {activeTab !== 'product-detail' && (
         <ProductDetailModal
           item={selectedProduct}
@@ -775,7 +951,7 @@ export default function App() {
         />
       )}
 
-      {/* Artisanal Brew Recipe Modal for all 22 products */}
+      {/* Preparation Guide Modal */}
       <BrewRecipeModal
         product={recipeModalProduct}
         isOpen={!!recipeModalProduct}
@@ -784,11 +960,11 @@ export default function App() {
         onAddToCart={handleAddToCart}
         onOpenBrewStudio={() => {
           setRecipeModalProduct(null);
-          handleSelectTab('brew-studio');
+          handleSelectTab('heritage');
         }}
       />
 
-      {/* Order Confirmation Modal */}
+      {/* Order Confirmation Receipt Modal */}
       <OrderConfirmationModal
         isOpen={!!confirmedOrder}
         onClose={() => setConfirmedOrder(null)}
@@ -807,7 +983,7 @@ export default function App() {
         onOpenLegalDoc={(doc) => setLegalModal({ isOpen: true, doc })}
       />
 
-      {/* Cà Phê Transparent Legal Policies Modal */}
+      {/* Legal Policies Modal */}
       <LegalPagesModal
         isOpen={legalModal.isOpen}
         onClose={() => setLegalModal((prev) => ({ ...prev, isOpen: false }))}
@@ -815,7 +991,7 @@ export default function App() {
         siteSettings={siteSettings}
       />
 
-      {/* Pre-Order / Waitlist Reservation Modal */}
+      {/* Pre-Order / Waitlist Modals */}
       <PreOrderModal
         product={preOrderProduct}
         isOpen={!!preOrderProduct}
@@ -823,24 +999,26 @@ export default function App() {
         onSuccess={() => setPreOrderProduct(null)}
       />
 
-      {/* Cookie Consent Banner */}
+      <WaitlistModal
+        isOpen={waitlistModalState.isOpen}
+        onClose={() => setWaitlistModalState({ isOpen: false, product: null })}
+        product={waitlistModalState.product}
+        availableProducts={products.filter((p) => p.isActive !== false)}
+      />
+
+      {/* Cookie Consent */}
       <CookieConsent
         metaPixelId={siteSettings?.metaPixelId}
         onOpenPrivacyPolicy={() => setLegalModal({ isOpen: true, doc: 'privacy' })}
       />
 
-      {/* AI Shopping Assistant: Coffee Master */}
+      {/* Coffee Concierge Chat */}
       {activeTab !== 'admin' && (
         <CoffeeMasterChat
           currency={currency}
           onSelectProduct={handleSelectProduct}
           onAddToCart={handleAddToCart}
         />
-      )}
-
-      {/* Visitor 10% Off Welcome Email Capture Popup (Exit-Intent + 24s Timed Fallback) */}
-      {activeTab !== 'admin' && (
-        <EmailCaptureModal />
       )}
     </div>
   );

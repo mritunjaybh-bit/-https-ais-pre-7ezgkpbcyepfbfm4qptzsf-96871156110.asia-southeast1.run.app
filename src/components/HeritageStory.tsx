@@ -7,20 +7,7 @@ import {
 } from '../data/coffeeData';
 import { HeritageDivider } from './HeritageDivider';
 import { BrewingGuidesSection } from './BrewingGuidesSection';
-import {
-  Compass,
-  MapPin,
-  Clock,
-  Sparkles,
-  Droplet,
-  Flame,
-  Coffee,
-  Heart,
-  ChevronRight,
-  Quote,
-  Layers,
-  Leaf,
-} from 'lucide-react';
+import { MapPin, Clock, Sparkles, Leaf } from 'lucide-react';
 
 interface HeritageStoryProps {
   currency?: Currency;
@@ -40,61 +27,48 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
     REGIONAL_COFFEE_TRADITIONS[0];
 
   return (
-    <section id="heritage-story-section" className="w-full max-w-[1200px] mx-auto py-10 px-4 sm:px-6">
+    <section id="heritage-story-section" className="w-full max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 font-sans text-[#140d09]">
       {/* Editorial Header */}
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#785a00] bg-[#feca4d]/20 px-3 py-1 rounded-full border border-[#feca4d]/40 inline-block mb-3">
-          The Living Heritage • 1857 to The Modern Era
+      <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#9c7e54] block">
+          The Living Heritage · 1857 to Present
         </span>
-        <h2
-          className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#271310] tracking-tight leading-tight font-serif"
-          style={{ fontFamily: 'Playfair Display, serif' }}
-        >
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#140d09] tracking-tight leading-tight font-serif">
           The Soul of Vietnamese Coffee: Patience & Craft
         </h2>
-        <p
-          className="mt-4 text-base text-[#504442] leading-relaxed"
-          style={{ fontFamily: 'Montserrat, sans-serif' }}
-        >
-          From the vibrant coffee-growing highlands to the buzzing sidewalk stools of Hanoi and Saigon, Vietnamese coffee is a cultural ritual of mindful stillness, community, and culinary tradition.
+        <div className="w-12 h-px bg-[#c5a880] mx-auto" />
+        <p className="text-sm sm:text-base text-[#4a3f37] font-light leading-relaxed">
+          From sunlit café tables in Saigon to serene Old Quarter mornings in Hanoi, Vietnamese coffee is a cultural ritual of deep body, mindful stillness, and memorable flavour pairing.
         </p>
       </div>
 
-      {/* Featured Narrative Hero Block */}
-      <div className="bg-[#faf2f0] rounded-2xl border border-[#d3c3c0]/50 overflow-hidden shadow-sm mb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-6 relative aspect-[4/3] lg:aspect-auto">
+      {/* Featured Narrative Block */}
+      <div className="bg-white border border-[#c5a880]/30 overflow-hidden mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-6 relative aspect-4/3 lg:aspect-auto bg-[#140d09]">
             <img
-              src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=80"
-              alt="Vietnamese Phin Drip Ritual"
+              src="/images/hero-ritual.jpg"
+              alt="Vietnamese Coffee Ritual"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:hidden" />
-            <div className="absolute bottom-4 left-4 right-4 text-white lg:hidden">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-[#feca4d]">The 45-Drop Rhythm</span>
-              <p className="text-sm font-serif font-bold">A Meditation in Every Cup</p>
-            </div>
           </div>
-          <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center space-y-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#785a00] uppercase tracking-wider">
+          <div className="lg:col-span-6 p-8 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
+            <div className="flex items-center gap-2 text-[11px] font-medium text-[#9c7e54] uppercase tracking-[0.2em]">
               <Clock className="w-4 h-4" />
               <span>The Philosophy of Patience</span>
             </div>
-            <h3
-              className="text-2xl sm:text-3xl font-bold text-[#271310] font-serif leading-snug"
-              style={{ fontFamily: 'Playfair Display, serif' }}
-            >
-              Why Vietnamese Coffee Demands You Slow Down
+            <h3 className="text-2xl sm:text-3xl font-normal text-[#140d09] font-serif leading-snug">
+              Why Vietnamese Coffee Stays With You
             </h3>
-            <p className="text-xs sm:text-sm text-[#504442] leading-relaxed">
-              In a world obsessed with instantaneous 20-second espresso shots, the Vietnamese Phin stands as an unapologetic celebration of time. Gravity does all the work: heated water gently permeates through a hand-pressed bed of dark-roasted Robusta, blooming the grounds and releasing heavy essential oils drop by single drop.
+            <p className="text-xs sm:text-sm text-[#4a3f37] font-light leading-relaxed">
+              Vietnamese coffee culture celebrates bold character paired with unhurried satisfaction. Traditionally brewed slowly through a Phin dripper or blended into silky condensed milk and coconut creations, it rewards people who enjoy rich taste without unnecessary fuss.
             </p>
-            <p className="text-xs sm:text-sm text-[#504442] leading-relaxed">
-              At a deliberate pace of <strong>40 to 45 drops per minute</strong>, watching the coffee drip over a bed of golden sweetened condensed milk is not a delay—it is a conscious pause in the day to reflect, breathe, and converse.
+            <p className="text-xs sm:text-sm text-[#4a3f37] font-light leading-relaxed">
+              Cà Phê brings that unmistakable Vietnamese café warmth into convenient single-serve formats tailored for Indian routines—whether brewed hot at dawn or poured over ice mid-afternoon.
             </p>
-            <div className="pt-2 border-t border-[#d3c3c0]/40 flex items-center justify-between text-xs text-[#785a00] font-semibold">
-              <span>Zero Electricity • Zero Paper Filters</span>
-              <span>100% Gravity Extraction</span>
+            <div className="pt-3 border-t border-[#c5a880]/20 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9c7e54] uppercase tracking-[0.16em]">
+              <span>Authentic Inspiration</span>
+              <span>Indian Everyday Ritual</span>
             </div>
           </div>
         </div>
@@ -102,43 +76,41 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
 
       {/* Interactive Regional Coffee Traditions */}
       <div className="mb-16">
-        <div className="text-center max-w-xl mx-auto mb-8">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#785a00] bg-[#feca4d]/20 px-2.5 py-0.5 rounded-full">
-            Regional Alchemy
+        <div className="text-center max-w-xl mx-auto mb-8 space-y-2">
+          <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9c7e54] block">
+            Regional Traditions
           </span>
-          <h3
-            className="text-2xl sm:text-3xl font-bold text-[#271310] font-serif mt-2"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            Four Cities, Four Legendary Coffee Cultures
+          <h3 className="text-2xl sm:text-3xl font-normal text-[#140d09] font-serif">
+            Four Cities, Four Iconic Coffee Cultures
           </h3>
-          <p className="text-xs text-[#504442] mt-1">
-            Explore how climate, history, and terroir shaped iconic coffee rituals across Vietnam.
+          <p className="text-xs sm:text-sm text-[#5e524b] font-light">
+            Explore how geography and everyday hospitality shaped distinctive Vietnamese styles.
           </p>
         </div>
 
         {/* Region Selector Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
           {REGIONAL_COFFEE_TRADITIONS.map((reg) => {
             const isSelected = selectedRegion === reg.id;
             return (
               <button
                 key={reg.id}
+                type="button"
                 onClick={() => setSelectedRegion(reg.id)}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-4 border text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#271310] text-white border-[#271310] shadow-md'
-                    : 'bg-[#faf2f0] text-[#271310] border-[#d3c3c0] hover:bg-[#eee3e1]'
+                    ? 'bg-[#140d09] text-[#fcfbf7] border-[#140d09]'
+                    : 'bg-white text-[#140d09] border-[#c5a880]/30 hover:border-[#c5a880]'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider opacity-75">
+                  <span className="text-[10px] uppercase tracking-[0.18em] opacity-75">
                     {reg.id === 'hanoi' ? 'North' : reg.id === 'hue' ? 'Central' : reg.id === 'dalat' ? 'Highlands' : 'South'}
                   </span>
-                  <MapPin className={`w-3.5 h-3.5 ${isSelected ? 'text-[#feca4d]' : 'text-[#785a00]'}`} />
+                  <MapPin className={`w-3.5 h-3.5 ${isSelected ? 'text-[#c5a880]' : 'text-[#9c7e54]'}`} />
                 </div>
-                <p className="text-xs sm:text-sm font-bold font-serif">{reg.city}</p>
-                <p className={`text-[11px] truncate mt-0.5 ${isSelected ? 'text-[#feca4d]' : 'text-[#504442]'}`}>
+                <p className="text-xs sm:text-sm font-serif">{reg.city}</p>
+                <p className={`text-[11px] truncate mt-0.5 font-light ${isSelected ? 'text-[#c5a880]' : 'text-[#5e524b]'}`}>
                   {reg.specialty}
                 </p>
               </button>
@@ -147,9 +119,9 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
         </div>
 
         {/* Selected Region Showcase Card */}
-        <div className="bg-[#faf2f0] border border-[#d3c3c0] rounded-2xl p-6 sm:p-8 shadow-xs">
+        <div className="bg-[#f8f5ee] border border-[#c5a880]/35 p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 aspect-[4/3] rounded-xl overflow-hidden shadow-sm bg-[#eee3e1]">
+            <div className="lg:col-span-5 aspect-4/3 overflow-hidden bg-[#140d09] border border-[#c5a880]/30">
               <img
                 src={currentRegion.imageUrl}
                 alt={currentRegion.title}
@@ -157,63 +129,50 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
               />
             </div>
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 bg-[#feca4d]/20 text-[#785a00] text-xs font-bold px-3 py-1 rounded-full">
+              <div className="inline-flex items-center gap-2 text-[#9c7e54] text-[11px] uppercase tracking-[0.18em] font-medium">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Specialty: {currentRegion.specialty}</span>
+                <span>Specialty · {currentRegion.specialty}</span>
               </div>
-              <h4
-                className="text-2xl sm:text-3xl font-bold text-[#271310] font-serif"
-                style={{ fontFamily: 'Playfair Display, serif' }}
-              >
+              <h4 className="text-2xl sm:text-3xl font-normal text-[#140d09] font-serif">
                 {currentRegion.city}: {currentRegion.title}
               </h4>
-              <p className="text-xs sm:text-sm text-[#504442] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4a3f37] font-light leading-relaxed">
                 {currentRegion.description}
               </p>
-              <div className="bg-[#fff8f6] p-3.5 rounded-lg border border-[#d3c3c0] text-xs text-[#271310]">
-                <strong>Atmosphere & Essence:</strong> {currentRegion.mood}
+              <div className="bg-white p-4 border border-[#c5a880]/30 text-xs text-[#140d09] font-light">
+                <span className="font-medium">Atmosphere & Essence:</span> {currentRegion.mood}
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* The Historical Timeline (1857 - Present) */}
+      {/* Historical Timeline */}
       <div className="mb-16">
-        <div className="text-center max-w-xl mx-auto mb-10">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#785a00] bg-[#feca4d]/20 px-2.5 py-0.5 rounded-full">
+        <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
+          <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#9c7e54] block">
             Historical Milestones
           </span>
-          <h3
-            className="text-2xl sm:text-3xl font-bold text-[#271310] font-serif mt-2"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
+          <h3 className="text-2xl sm:text-3xl font-normal text-[#140d09] font-serif">
             Chronicles of Vietnamese Coffee
           </h3>
-          <p className="text-xs text-[#504442] mt-1">
-            How a French botanist’s curiosity evolved into a 1.8-million-ton global coffee powerhouse.
+          <p className="text-xs sm:text-sm text-[#5e524b] font-light">
+            From early plantings to an unmistakable global café tradition.
           </p>
         </div>
 
-        <div className="relative border-l-2 border-[#d3c3c0] ml-4 md:ml-32 space-y-8 pl-6 md:pl-8">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
           {VIETNAM_COFFEE_TIMELINE.map((item, idx) => (
-            <div key={idx} className="relative group">
-              {/* Year Dot */}
-              <div className="absolute -left-[31px] md:-left-[39px] top-0 w-6 h-6 rounded-full bg-[#785a00] border-4 border-[#fff8f6] flex items-center justify-center text-white" />
-              <div className="md:absolute md:-left-32 md:top-0 text-xs font-bold text-[#785a00] uppercase tracking-wider mb-1 md:mb-0">
+            <div key={idx} className="bg-white border border-[#c5a880]/30 p-5 space-y-2">
+              <span className="text-xs font-serif text-[#9c7e54] tracking-wider uppercase block tabular-nums">
                 {item.year}
-              </div>
-              <div className="bg-[#faf2f0] p-5 rounded-xl border border-[#d3c3c0]/50 shadow-2xs group-hover:border-[#785a00]/50 transition-colors">
-                <h4
-                  className="text-base font-bold text-[#271310] font-serif mb-1.5"
-                  style={{ fontFamily: 'Playfair Display, serif' }}
-                >
-                  {item.title}
-                </h4>
-                <p className="text-xs text-[#504442] leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+              </span>
+              <h4 className="text-base font-serif text-[#140d09] leading-snug">
+                {item.title}
+              </h4>
+              <p className="text-xs text-[#5e524b] font-light leading-relaxed">
+                {item.description}
+              </p>
             </div>
           ))}
         </div>
@@ -221,60 +180,46 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
 
       {/* Our Story: Vietnamese Coffee Tradition */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {/* Tradition Card 1 */}
-        <div className="bg-[#faf2f0] rounded-xl border border-[#d3c3c0]/50 overflow-hidden shadow-xs">
-          <div className="aspect-[16/9] w-full bg-[#eee3e1] relative">
+        <div className="bg-white border border-[#c5a880]/30 overflow-hidden">
+          <div className="aspect-16/9 w-full bg-[#140d09] relative">
             <img
-              src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=800&q=80"
-              alt="Vietnamese Coffee Landscape"
+              src="/images/product-black.jpg"
+              alt="Vietnamese Coffee Depth"
               className="w-full h-full object-cover"
+              loading="lazy"
             />
-            <div className="absolute top-3 left-3 bg-[#271310] text-[#feca4d] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
-              Vietnamese Coffee Tradition
-            </div>
           </div>
           <div className="p-6 sm:p-8 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#785a00]">
-              <MapPin className="w-4 h-4" />
-              <span>The Highland Plateau Tradition</span>
-            </div>
-            <h3
-              className="text-2xl font-bold text-[#271310] font-serif"
-              style={{ fontFamily: 'Playfair Display, serif' }}
-            >
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#9c7e54] font-medium block">
+              Vietnamese Coffee Tradition
+            </span>
+            <h3 className="text-2xl font-normal text-[#140d09] font-serif">
               Bold Character & Deep Balance
             </h3>
-            <p className="text-xs sm:text-sm text-[#504442] leading-relaxed">
-              Vietnam's high-plateau agricultural regions have nurtured generations of coffee growers. Resilient Robusta varieties yield a full-bodied cup with natural cocoa and toasted nut notes, creating the foundation for iconic Vietnamese brewing styles.
+            <p className="text-xs sm:text-sm text-[#4a3f37] font-light leading-relaxed">
+              Full-bodied Vietnamese coffee styles offer natural cocoa and toasted nut warmth that stands up gracefully to dairy creamer, condensed milk, and ice.
             </p>
           </div>
         </div>
 
-        {/* Tradition Card 2 */}
-        <div className="bg-[#faf2f0] rounded-xl border border-[#d3c3c0]/50 overflow-hidden shadow-xs">
-          <div className="aspect-[16/9] w-full bg-[#eee3e1] relative">
+        <div className="bg-white border border-[#c5a880]/30 overflow-hidden">
+          <div className="aspect-16/9 w-full bg-[#140d09] relative">
             <img
-              src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80"
-              alt="Highland Mountain Landscape"
+              src="/images/product-3in1.jpg"
+              alt="Everyday Creamy Convenience"
               className="w-full h-full object-cover"
+              loading="lazy"
             />
-            <div className="absolute top-3 left-3 bg-[#081c17] text-[#feca4d] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
-              Highland Climate
-            </div>
           </div>
           <div className="p-6 sm:p-8 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#785a00]">
-              <MapPin className="w-4 h-4" />
-              <span>Highland Growing Regions</span>
-            </div>
-            <h3
-              className="text-2xl font-bold text-[#271310] font-serif"
-              style={{ fontFamily: 'Playfair Display, serif' }}
-            >
-              Misty Valleys & Highland Groves
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#9c7e54] font-medium block">
+              Everyday Format
+            </span>
+            <h3 className="text-2xl font-normal text-[#140d09] font-serif">
+              Crafted for Modern Routines
             </h3>
-            <p className="text-xs sm:text-sm text-[#504442] leading-relaxed">
-              With cool mountain mornings and distinct microclimates, Vietnam's highland valleys provide a complementary growing environment for diverse varieties, celebrated for their balanced aromatics and sweet, clean finish.
+            <p className="text-xs sm:text-sm text-[#4a3f37] font-light leading-relaxed">
+              Clean individual sachets bring Vietnamese café flavour character into home kitchens, office desks, and travel bags across India with zero specialised equipment.
             </p>
           </div>
         </div>
@@ -285,12 +230,10 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
         {HERITAGE_STORIES.map((story, idx) => (
           <div
             key={story.id}
-            className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
-              idx % 2 === 1 ? 'lg:flex-row-reverse' : ''
-            }`}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           >
             <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-              <div className="aspect-[16/10] rounded-xl overflow-hidden shadow-sm bg-[#eee3e1]">
+              <div className="aspect-16/10 overflow-hidden bg-[#140d09] border border-[#c5a880]/30">
                 <img
                   src={story.imageUrl}
                   alt={story.title}
@@ -301,23 +244,20 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
             </div>
 
             <div className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#785a00]">
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#9c7e54] block">
                 {story.subtitle}
               </span>
-              <h3
-                className="text-2xl sm:text-3xl font-bold text-[#271310] font-serif leading-tight"
-                style={{ fontFamily: 'Playfair Display, serif' }}
-              >
+              <h3 className="text-2xl sm:text-3xl font-normal text-[#140d09] font-serif leading-tight">
                 {story.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#504442] leading-relaxed font-medium">
+              <p className="text-xs sm:text-sm text-[#140d09] font-normal leading-relaxed">
                 {story.excerpt}
               </p>
-              <p className="text-xs text-[#504442] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4a3f37] font-light leading-relaxed">
                 {story.content}
               </p>
-              <div className="bg-[#faf2f0] p-3.5 rounded-lg border-l-4 border-[#785a00] text-xs font-semibold text-[#271310] italic">
-                “{story.highlight}”
+              <div className="bg-[#f8f5ee] p-4 border border-[#c5a880]/35 text-xs text-[#140d09] font-serif italic">
+                &ldquo;{story.highlight}&rdquo;
               </div>
             </div>
           </div>
@@ -326,7 +266,7 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
 
       <HeritageDivider variant="coffee-bean" />
 
-      {/* Embedded Master Brewing Guides Section with Step-by-Step Timers */}
+      {/* Interactive Brewing Guides */}
       <div className="mb-16">
         <BrewingGuidesSection
           currency={currency}
@@ -337,38 +277,35 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
 
       <HeritageDivider variant="geometric" />
 
-      {/* Authentic Origin Commitments */}
-      <div className="bg-[#271310] text-[#f4eceb] rounded-2xl p-8 sm:p-12 shadow-lg">
+      {/* Brand Commitment Panel */}
+      <div className="bg-[#140d09] text-[#fcfbf7] border border-[#c5a880]/35 p-8 sm:p-12">
         <div className="max-w-3xl mx-auto text-center space-y-5">
-          <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#feca4d] bg-white/10 px-3 py-1 rounded-full">
-            <Leaf className="w-3.5 h-3.5 text-[#feca4d]" />
-            <span>Vietnamese Origin & Cultural Tradition</span>
+          <div className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-[#c5a880]">
+            <Leaf className="w-3.5 h-3.5" />
+            <span>Vietnamese Origin · Indian Launch</span>
           </div>
-          <h3
-            className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-serif"
-            style={{ fontFamily: 'Playfair Display, serif' }}
-          >
-            A Premium Vietnamese-Origin Coffee Brand
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#fcfbf7] font-serif">
+            From Vietnam With Love
           </h3>
-          <p className="text-xs sm:text-sm text-[#d3c3c0] leading-relaxed">
-            A premium Vietnamese-origin coffee brand, being developed for the Indian market. Launching soon. Honoring centuries of slow coffee heritage and bringing distinct Vietnamese flavor profiles to discerning coffee lovers.
+          <p className="text-xs sm:text-sm text-[#d7cfc7] font-light leading-relaxed">
+            Developed by SuleVina International Ventures (OPC) Private Limited to share authentic Vietnamese coffee culture and distinctive instant formats with discerning coffee drinkers across India.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/15">
-            <div className="p-4 bg-[#3d201c] rounded-xl text-center">
-              <p className="text-2xl font-bold text-[#feca4d] font-serif">100%</p>
-              <p className="text-[11px] text-white font-semibold mt-1">Authentic Heritage</p>
-              <p className="text-[10px] text-[#d3c3c0] mt-0.5">Vietnamese recipes & formats</p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[#c5a880]/20">
+            <div className="p-4 border border-[#c5a880]/25 bg-white/5 text-center">
+              <p className="text-2xl font-serif text-[#c5a880]">100%</p>
+              <p className="text-[11px] text-[#fcfbf7] font-medium mt-1">Authentic Heritage</p>
+              <p className="text-[10px] text-[#a3978f] mt-0.5">Inspired by Vietnamese cafés</p>
             </div>
-            <div className="p-4 bg-[#3d201c] rounded-xl text-center">
-              <p className="text-2xl font-bold text-[#feca4d] font-serif">India</p>
-              <p className="text-[11px] text-white font-semibold mt-1">Launching Soon</p>
-              <p className="text-[10px] text-[#d3c3c0] mt-0.5">Sachets & instant formats</p>
+            <div className="p-4 border border-[#c5a880]/25 bg-white/5 text-center">
+              <p className="text-2xl font-serif text-[#c5a880]">India</p>
+              <p className="text-[11px] text-[#fcfbf7] font-medium mt-1">Launching Soon</p>
+              <p className="text-[10px] text-[#a3978f] mt-0.5">Clean single-serve sachets</p>
             </div>
-            <div className="p-4 bg-[#3d201c] rounded-xl text-center">
-              <p className="text-2xl font-bold text-[#feca4d] font-serif">Curated</p>
-              <p className="text-[11px] text-white font-semibold mt-1">Planned Flavours</p>
-              <p className="text-[10px] text-[#d3c3c0] mt-0.5">Classic 3-in-1, coconut & mocha</p>
+            <div className="p-4 border border-[#c5a880]/25 bg-white/5 text-center">
+              <p className="text-2xl font-serif text-[#c5a880]">Curated</p>
+              <p className="text-[11px] text-[#fcfbf7] font-medium mt-1">Signature Range</p>
+              <p className="text-[10px] text-[#a3978f] mt-0.5">Pure black, 3-in-1, coconut & mocha</p>
             </div>
           </div>
         </div>

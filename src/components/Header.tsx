@@ -7,7 +7,8 @@ import {
   ChevronDown,
   Check,
   Clock,
-  Award
+  Menu,
+  X,
 } from 'lucide-react';
 import { formatPrice } from '../utils/formatCurrency';
 import { CURRENCY_RATES } from '../data/coffeeData';
@@ -22,6 +23,7 @@ interface HeaderProps {
   onOpenCart: () => void;
   onOpenMatcher: () => void;
   onOpenTracker: () => void;
+  onOpenContact?: () => void;
   activeOrdersCount?: number;
   siteSettings?: SiteSettings;
 }
@@ -34,12 +36,13 @@ export const Header: React.FC<HeaderProps> = ({
   cartCount,
   cartTotalINR,
   onOpenCart,
-  onOpenMatcher,
   onOpenTracker,
+  onOpenContact,
   activeOrdersCount = 0,
   siteSettings,
 }) => {
   const [isCurrencyDropdownOpen, setIsCurrencyDropdownOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const currencyMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,18 +61,98 @@ export const Header: React.FC<HeaderProps> = ({
     siteSettings?.supportEmail ||
     'mritunjay.bhardwaj@caphevietnam.in'
   ).trim();
-  const isWaitlistMode = !siteSettings?.directCheckoutEnabled;
+
+  const navItems: Array<{
+    id: string;
+    label: string;
+    href: string;
+    action: () => void;
+    matchTabs: ActiveTab[];
+  }> = [
+    {
+      id: 'home',
+      label: 'Home',
+      href: '/',
+      matchTabs: ['shop'],
+      action: () => {
+        setActiveTab('shop');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      id: 'shop',
+      label: 'Shop',
+      href: '/shop',
+      matchTabs: ['shop'],
+      action: () => {
+        setActiveTab('shop');
+        setTimeout(() => {
+          document.getElementById('shop-catalog')?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      },
+    },
+    {
+      id: 'originals',
+      label: 'Vietnamese Originals',
+      href: '/originals',
+      matchTabs: ['originals', 'instant'],
+      action: () => {
+        setActiveTab('originals');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      id: 'signatures',
+      label: 'Signature Flavours',
+      href: '/signatures',
+      matchTabs: ['signatures', 'flavoured'],
+      action: () => {
+        setActiveTab('signatures');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      id: 'discovery',
+      label: 'Discovery Packs',
+      href: '/discovery',
+      matchTabs: ['discovery'],
+      action: () => {
+        setActiveTab('discovery');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      id: 'heritage',
+      label: 'Our Story',
+      href: '/heritage',
+      matchTabs: ['heritage'],
+      action: () => {
+        setActiveTab('heritage');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      id: 'contact',
+      label: 'Contact',
+      href: '/contact',
+      matchTabs: [],
+      action: () => {
+        if (onOpenContact) {
+          onOpenContact();
+        } else {
+          document.getElementById('footer-contact')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      },
+    },
+  ];
 
   return (
-    <header className="sticky top-0 z-40 w-full max-w-full bg-[#fcfbf7]/95 backdrop-blur-md border-b border-[#c5a880]/20 font-sans transition-colors duration-300">
-      {/* Editorial Luxury Top Announcement Bar */}
-      <div className="w-full bg-[#140d09] text-[#fcfbf7] text-[11px] py-2 px-4 font-light tracking-[0.2em] uppercase border-b border-[#c5a880]/20">
-        {/* Mobile View (< 640px): Single short line, no email, no truncation */}
-        <div className="sm:hidden text-center text-[#c5a880] tracking-[0.2em] font-normal leading-snug">
+    <header className="sticky top-0 z-40 w-full max-w-full bg-[#fcfbf7]/95 backdrop-blur-md border-b border-[#c5a880]/25 font-sans">
+      {/* Top Announcement Bar */}
+      <div className="w-full bg-[#140d09] text-[#fcfbf7] text-[11px] py-1.5 px-4 font-light tracking-[0.18em] uppercase border-b border-[#c5a880]/20">
+        <div className="sm:hidden text-center text-[#c5a880] tracking-[0.18em] font-normal leading-snug">
           Launching soon in India
         </div>
-
-        {/* Tablet & Desktop View (>= 640px): Single centered message + mailto link, wraps cleanly if narrow */}
         <div className="hidden sm:flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-center leading-snug">
           <span className="text-[#c5a880] font-normal">
             Vietnamese-origin coffee · Launching soon in India
@@ -88,40 +171,94 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* Main Top Header Bar: Logo & Restrained Luxury Tools */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-        {/* Brand Logo */}
-        <div className="shrink-0">
+      {/* Main Header Row */}
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+        {/* Left: Mobile Drawer Toggle + Brand Logo */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center border border-[#c5a880]/30 text-[#140d09] hover:border-[#c5a880] transition-colors cursor-pointer"
+          >
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+
           <Logo
             size="sm"
             showTagline={false}
-            onClick={() => setActiveTab('shop')}
+            onClick={() => {
+              setActiveTab('shop');
+              setIsMobileMenuOpen(false);
+            }}
             className="cursor-pointer"
           />
         </div>
 
-        {/* Right Tools: Currency, Tracker, Cart */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          {/* Currency Dropdown Selector */}
-          <div className="relative shrink-0" ref={currencyMenuRef}>
+        {/* Center: Desktop Primary Navigation */}
+        <nav
+          aria-label="Main Navigation"
+          className="hidden lg:flex items-center justify-center gap-5 xl:gap-6 text-[11px] tracking-[0.14em] uppercase font-normal"
+        >
+          {navItems.map((item) => {
+            const isActive =
+              item.id === 'home'
+                ? activeTab === 'shop'
+                : item.id !== 'shop' && item.matchTabs.includes(activeTab);
+
+            return (
+              <a
+                key={item.id}
+                id={`nav-tab-${item.id}`}
+                href={item.href}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.button === 1) return;
+                  e.preventDefault();
+                  item.action();
+                }}
+                className={`whitespace-nowrap py-1.5 relative transition-colors duration-200 cursor-pointer ${
+                  isActive
+                    ? 'text-[#140d09] font-semibold'
+                    : 'text-[#6e635d] hover:text-[#140d09]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#c5a880]" />
+                )}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Right: Currency, Track Order, Shopping Cart */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Currency Selector */}
+          <div className="relative shrink-0 hidden sm:block" ref={currencyMenuRef}>
             <button
               id="currency-selector-button"
               type="button"
               onClick={() => setIsCurrencyDropdownOpen(!isCurrencyDropdownOpen)}
-              className="flex items-center gap-1 bg-white hover:bg-[#fbf9f5] border border-[#c5a880]/30 hover:border-[#c5a880] px-2.5 py-1.5 rounded-full text-xs font-light tracking-wider text-[#140d09] transition-colors cursor-pointer"
+              className="flex items-center gap-1 bg-white hover:bg-[#f8f5ee] border border-[#c5a880]/30 hover:border-[#c5a880] px-2.5 min-h-[38px] text-[11px] font-medium tracking-wider text-[#140d09] transition-colors cursor-pointer"
             >
-              <Globe className="w-3 h-3 text-[#c5a880] shrink-0" />
+              <Globe className="w-3.5 h-3.5 text-[#9c7e54] shrink-0" />
               <span>{currency}</span>
-              <ChevronDown className={`w-3 h-3 text-[#8c827a] transition-transform duration-300 ${isCurrencyDropdownOpen ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                className={`w-3 h-3 text-[#6e635d] transition-transform duration-200 ${
+                  isCurrencyDropdownOpen ? 'rotate-180' : ''
+                }`}
+              />
             </button>
 
             {isCurrencyDropdownOpen && (
               <div
                 id="currency-dropdown-menu"
-                className="absolute right-0 mt-2 w-48 bg-[#fcfbf7] border border-[#c5a880]/40 rounded-xl shadow-xl py-2 z-50 text-xs animate-in fade-in duration-200"
+                className="absolute right-0 mt-1.5 w-44 bg-[#fcfbf7] border border-[#c5a880]/40 shadow-xl py-1.5 z-50 text-xs"
               >
-                <div className="px-3 py-1 text-[9px] font-medium text-[#c5a880] uppercase tracking-[0.2em] border-b border-[#c5a880]/20">
-                  Select Currency
+                <div className="px-3 py-1 text-[9px] font-semibold text-[#9c7e54] uppercase tracking-[0.2em] border-b border-[#c5a880]/20">
+                  Currency
                 </div>
                 {currencies.map((curr) => {
                   const meta = CURRENCY_RATES[curr];
@@ -135,12 +272,12 @@ export const Header: React.FC<HeaderProps> = ({
                         setCurrency(curr);
                         setIsCurrencyDropdownOpen(false);
                       }}
-                      className={`w-full px-3 py-2 text-left flex items-center justify-between hover:bg-[#fbf9f5] transition-colors ${
-                        isSelected ? 'font-medium text-[#c5a880] bg-[#140d09]/5' : 'text-[#140d09]'
+                      className={`w-full px-3 py-2 text-left flex items-center justify-between hover:bg-[#f8f5ee] transition-colors cursor-pointer ${
+                        isSelected ? 'font-semibold text-[#140d09] bg-[#c5a880]/15' : 'text-[#4a3f37]'
                       }`}
                     >
-                      <span className="text-xs">{curr} ({meta?.symbol})</span>
-                      {isSelected && <Check className="w-3.5 h-3.5 text-[#c5a880]" />}
+                      <span>{curr} ({meta?.symbol.trim()})</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-[#9c7e54]" />}
                     </button>
                   );
                 })}
@@ -148,89 +285,108 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* Minimal Order Tracker Button */}
+          {/* Order Tracker Button */}
           <button
             id="header-track-order-btn"
-            onClick={onOpenTracker}
-            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-light tracking-wider uppercase rounded-full transition-all cursor-pointer border ${
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onOpenTracker();
+            }}
+            aria-label="Track your order"
+            className={`hidden md:flex items-center gap-1.5 px-3 min-h-[38px] text-[11px] font-medium tracking-wider uppercase transition-colors cursor-pointer border ${
               activeTab === 'track-order'
-                ? 'bg-[#140d09] text-[#fcfbf7] border-[#c5a880]'
-                : 'text-[#140d09] hover:border-[#c5a880] border-[#c5a880]/30'
+                ? 'bg-[#140d09] text-[#fcfbf7] border-[#140d09]'
+                : 'text-[#140d09] bg-white hover:border-[#c5a880] border-[#c5a880]/30'
             }`}
           >
-            <Clock className="w-3 h-3 text-[#c5a880]" />
-            <span className="hidden md:inline">Track</span>
+            <Clock className="w-3.5 h-3.5 text-[#9c7e54]" />
+            <span>Track</span>
             {activeOrdersCount > 0 && (
               <span className="w-1.5 h-1.5 rounded-full bg-[#c5a880]" />
             )}
           </button>
 
-          {/* Restrained Luxury Cart Button (Hidden in Waitlist Mode) */}
-          {!isWaitlistMode && (
-            <button
-              id="header-cart-button"
-              onClick={onOpenCart}
-              aria-label="Open shopping bag"
-              className="flex items-center gap-2 bg-[#140d09] hover:bg-[#2b1f1a] text-[#fcfbf7] px-3.5 py-1.5 rounded-full transition-all cursor-pointer border border-[#c5a880]/40"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 text-[#c5a880]" />
-              <span className="text-xs font-light tracking-wider hidden sm:inline">
-                {cartCount > 0 ? formatPrice(cartTotalINR, currency) : 'Bag'}
-              </span>
-              {cartCount > 0 && (
-                <span className="bg-[#c5a880] text-[#140d09] text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full leading-none">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-          )}
+          {/* Visible Shopping Cart Icon (Always accessible) */}
+          <button
+            id="header-cart-button"
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              onOpenCart();
+            }}
+            aria-label={`Shopping bag with ${cartCount} items`}
+            className="flex items-center gap-2 bg-[#140d09] hover:bg-[#241812] text-[#fcfbf7] px-3 sm:px-3.5 min-h-[44px] sm:min-h-[38px] transition-colors cursor-pointer border border-[#c5a880]/40"
+          >
+            <ShoppingBag className="w-4 h-4 text-[#c5a880]" />
+            <span className="text-[11px] font-medium tracking-wider uppercase hidden sm:inline tabular-nums">
+              {cartCount > 0 ? formatPrice(cartTotalINR, currency) : 'Cart'}
+            </span>
+            <span className="bg-[#c5a880] text-[#140d09] text-[10px] font-semibold px-1.5 py-0.5 leading-none tabular-nums">
+              {cartCount}
+            </span>
+          </button>
         </div>
       </div>
 
-      {/* Primary Navigation Bar: Refined Hairline Style */}
-      <div className="w-full border-t border-[#c5a880]/15 bg-[#fcfbf7]">
-        <nav
-          aria-label="Main Navigation"
-          className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-start lg:justify-center gap-4 sm:gap-8 overflow-x-auto no-scrollbar text-[11px] sm:text-xs tracking-[0.2em] uppercase font-light"
+      {/* Mobile Navigation Drawer */}
+      {isMobileMenuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden border-t border-[#c5a880]/25 bg-[#fcfbf7] px-4 py-4 space-y-1 shadow-lg max-h-[75vh] overflow-y-auto"
         >
-          {[
-            { id: 'shop', label: 'The Collection', href: '/' },
-            { id: 'flavor-matcher', label: 'Taste Matcher', href: '/taste-matcher' },
-            { id: 'heritage', label: 'Our Story', href: '/heritage' },
-            { id: 'blog', label: 'Journal', href: '/blog' },
-            { id: 'track-order', label: 'Track Order', href: '/track' },
-          ].map((item) => {
+          {navItems.map((item) => {
             const isActive =
-              item.id === 'blog'
-                ? activeTab === 'blog' || activeTab === 'blog-post'
-                : activeTab === item.id;
+              item.id === 'home'
+                ? activeTab === 'shop'
+                : item.id !== 'shop' && item.matchTabs.includes(activeTab);
 
             return (
               <a
                 key={item.id}
-                id={`nav-tab-${item.id}`}
                 href={item.href}
                 onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.button === 1) return;
                   e.preventDefault();
-                  setActiveTab(item.id as ActiveTab);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  setIsMobileMenuOpen(false);
+                  item.action();
                 }}
-                className={`shrink-0 whitespace-nowrap py-1 relative transition-colors duration-300 no-underline cursor-pointer ${
-                  isActive
-                    ? 'text-[#140d09] font-medium'
-                    : 'text-[#8c827a] hover:text-[#140d09]'
+                className={`flex items-center justify-between px-3 py-3 text-xs uppercase tracking-[0.18em] border-b border-[#c5a880]/15 ${
+                  isActive ? 'text-[#140d09] font-semibold bg-[#f8f5ee]' : 'text-[#4a3f37]'
                 }`}
               >
-                {item.label}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#c5a880]" />
-                )}
+                <span>{item.label}</span>
+                {isActive && <span className="w-1.5 h-1.5 bg-[#c5a880]" />}
               </a>
             );
           })}
-        </nav>
-      </div>
+
+          <div className="pt-3 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                onOpenTracker();
+              }}
+              className="flex items-center gap-2 px-3 py-2.5 border border-[#c5a880]/40 text-xs uppercase tracking-wider text-[#140d09]"
+            >
+              <Clock className="w-3.5 h-3.5 text-[#9c7e54]" />
+              <span>Track Order</span>
+            </button>
+
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsMobileMenuOpen(false);
+                setActiveTab('blog');
+              }}
+              className="px-3 py-2.5 text-xs uppercase tracking-wider text-[#6e635d] hover:text-[#140d09]"
+            >
+              The Journal
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

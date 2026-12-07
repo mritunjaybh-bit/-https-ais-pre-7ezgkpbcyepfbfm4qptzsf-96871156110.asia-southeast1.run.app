@@ -6,32 +6,47 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.caphevietnam.in/partner</loc>
+    <loc>https://www.caphevietnam.in/shop</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/originals</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/signatures</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/discovery</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.caphevietnam.in/flavoured</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.caphevietnam.in/instant</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.caphevietnam.in/brew-studio</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.caphevietnam.in/taste-matcher</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.caphevietnam.in/heritage</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/partner</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/taste-matcher</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -41,25 +56,51 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.caphevietnam.in/circle</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.caphevietnam.in/circle-terms</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://www.caphevietnam.in/track</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.caphevietnam.in/circle</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/faq</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/shipping</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/refunds</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.caphevietnam.in/terms</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
 
-  <!-- Active Products (Launching Soon) -->
+  <!-- Active Products -->
   <url><loc>https://www.caphevietnam.in/product/vietnamese-3in1-instant-coffee</loc><priority>0.85</priority></url>
   <url><loc>https://www.caphevietnam.in/product/pure-vietnamese-instant-black-coffee</loc><priority>0.85</priority></url>
   <url><loc>https://www.caphevietnam.in/product/coconut-coffee</loc><priority>0.85</priority></url>
   <url><loc>https://www.caphevietnam.in/product/chocolate-coffee</loc><priority>0.85</priority></url>
   <url><loc>https://www.caphevietnam.in/product/iced-mocha</loc><priority>0.85</priority></url>
+  <url><loc>https://www.caphevietnam.in/product/vietnamese-coffee-discovery-pack</loc><priority>0.85</priority></url>
 </urlset>

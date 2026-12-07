@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, ShieldCheck, FileText, RotateCcw, Truck, HelpCircle, Mail, BookOpen } from 'lucide-react';
 import { SiteSettings } from '../types';
 
@@ -25,6 +25,10 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
   siteSettings,
 }) => {
   const [activeDoc, setActiveDoc] = useState<LegalDocType>(initialDoc);
+
+  useEffect(() => {
+    setActiveDoc(initialDoc);
+  }, [initialDoc]);
 
   if (!isOpen) return null;
 
@@ -77,7 +81,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
         </div>
 
         {/* Tab Selector Bar */}
-        <div className="border-b border-[#c5a880]/20 bg-white/60 px-4 sm:px-6 py-2 overflow-x-auto no-scrollbar flex items-center gap-2 shrink-0">
+        <div className="border-b border-[#c5a880]/20 bg-white/80 px-4 sm:px-6 py-2 overflow-x-auto no-scrollbar flex items-center gap-2 shrink-0">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isSelected = activeDoc === tab.id;
@@ -86,10 +90,10 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveDoc(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-full transition-all shrink-0 cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 text-xs transition-all shrink-0 cursor-pointer border ${
                   isSelected
-                    ? 'bg-[#140d09] text-[#fcfbf7] font-medium shadow-xs'
-                    : 'text-[#6e635d] hover:text-[#140d09] hover:bg-black/5'
+                    ? 'bg-[#140d09] text-[#fcfbf7] border-[#140d09] font-medium'
+                    : 'text-[#6e635d] border-transparent hover:text-[#140d09] hover:border-[#c5a880]/30'
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#c5a880]' : 'text-[#8c827a]'}`} />
@@ -397,7 +401,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-full bg-[#140d09] hover:bg-[#2b1f1a] text-[#fcfbf7] uppercase tracking-wider text-[11px] transition-colors cursor-pointer"
+            className="px-6 py-2.5 bg-[#140d09] hover:bg-[#241812] text-[#fcfbf7] uppercase tracking-[0.16em] text-[11px] transition-colors cursor-pointer"
           >
             Close
           </button>

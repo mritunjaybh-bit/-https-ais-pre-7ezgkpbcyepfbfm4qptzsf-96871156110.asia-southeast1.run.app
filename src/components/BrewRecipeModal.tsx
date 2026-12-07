@@ -105,7 +105,6 @@ export const BrewRecipeModal: React.FC<BrewRecipeModalProps> = ({
             <h3
               id="recipe-modal-title"
               className="text-2xl sm:text-3xl font-serif text-[#140d09] tracking-tight leading-snug mt-1"
-              style={{ fontFamily: 'Playfair Display, serif' }}
             >
               {recipe.name}
             </h3>
