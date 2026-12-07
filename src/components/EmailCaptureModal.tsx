@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { X, Sparkles, Check, Copy, ArrowRight, Tag, Mail } from 'lucide-react';
+import { useModalEffects } from '../utils/useModalEffects';
 
 interface EmailCaptureModalProps {
   onCouponClaimed?: (couponCode: string) => void;
@@ -64,9 +65,11 @@ export const EmailCaptureModal: React.FC<EmailCaptureModalProps> = ({ onCouponCl
     };
   }, []);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setIsOpen(false);
-  };
+  }, []);
+
+  useModalEffects(isOpen, handleClose);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -164,22 +167,28 @@ export const EmailCaptureModal: React.FC<EmailCaptureModalProps> = ({ onCouponCl
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-fade-in"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] bg-black/70 backdrop-blur-xs animate-fade-in"
     >
-      <div className="relative w-full max-w-lg bg-[#fff8f6] border border-[#d3c3c0] rounded-3xl shadow-2xl overflow-hidden transform transition-all animate-scale-up">
-        {/* Top Accent Strip */}
-        <div className="h-2 w-full bg-gradient-to-r from-[#271310] via-[#785a00] to-[#feca4d]" />
+      <div className="relative w-[min(92vw,440px)] max-h-[min(88dvh,calc(100dvh-1.5rem))] bg-[#fff8f6] border border-[#d3c3c0] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+        {/* Top Accent Strip + Pinned Close Bar */}
+        <div className="shrink-0">
+          <div className="h-2 w-full bg-gradient-to-r from-[#271310] via-[#785a00] to-[#feca4d]" />
+          <div className="flex justify-end px-3 pt-2">
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close discount modal"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#827472] hover:text-[#271310] hover:bg-[#faf2f0] transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
 
-        {/* Close Button */}
-        <button
-          onClick={handleClose}
-          aria-label="Close discount modal"
-          className="absolute top-4 right-4 z-10 p-2 rounded-full text-[#827472] hover:text-[#271310] hover:bg-[#faf2f0] transition-colors cursor-pointer"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <div className="p-7 sm:p-9 space-y-6">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 sm:px-7 pb-6 pt-1 space-y-5">
           <div className="text-center space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#feca4d]/20 border border-[#feca4d]/50 text-[#785a00] text-[10px] font-bold tracking-[0.2em] uppercase">
               <Sparkles className="w-3 h-3 text-[#785a00]" />

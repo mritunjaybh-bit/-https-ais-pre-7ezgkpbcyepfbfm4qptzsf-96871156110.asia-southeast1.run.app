@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PlacedOrder, OrderState, Currency } from '../types';
 import { formatPrice } from '../utils/formatCurrency';
 import { getOrderById } from '../utils/orderStorage';
+import { useModalEffects } from '../utils/useModalEffects';
 import {
   X,
   Clock,
@@ -38,8 +39,6 @@ export const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
   initialOrderId,
   onStatusChange,
 }) => {
-  if (!isOpen) return null;
-
   const [searchId, setSearchId] = useState(
     initialOrderId || (orders[0]?.orderId ?? '')
   );
@@ -54,6 +53,10 @@ export const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
       setSearchId(initialOrderId);
     }
   }, [initialOrderId]);
+
+  useModalEffects(isOpen, onClose);
+
+  if (!isOpen) return null;
 
   const currentOrder =
     orders.find((o) => o.orderId.toLowerCase() === selectedOrderId.toLowerCase()) ||
@@ -119,30 +122,33 @@ export const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
   return (
     <div
       id="order-tracker-backdrop"
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         id="order-tracker-modal"
-        className="bg-[#faf2f0] border border-[#d3c3c0] rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden text-xs text-[#271310] my-4"
+        className="bg-[#faf2f0] border border-[#d3c3c0] rounded-2xl w-[min(94vw,672px)] max-h-[min(88dvh,calc(100dvh-1.5rem))] flex flex-col shadow-2xl overflow-hidden text-xs text-[#271310]"
         role="dialog"
+        aria-modal="true"
       >
         {/* Tracker Header */}
-        <div className="bg-[#271310] text-[#f4eceb] p-5 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Truck className="w-5 h-5 text-[#feca4d]" />
-            <div>
-              <h3 className="font-serif font-bold text-base text-white">
+        <div className="bg-[#271310] text-[#f4eceb] px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <Truck className="w-5 h-5 text-[#feca4d] shrink-0" />
+            <div className="min-w-0">
+              <h3 className="font-serif font-bold text-base text-white truncate">
                 Live Coffee Dispatch & Courier Tracker
               </h3>
-              <p className="text-[11px] text-[#feca4d]">Real-time roastery and shipping updates</p>
+              <p className="text-[11px] text-[#feca4d] truncate">Real-time roastery and shipping updates</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-full text-[#d3c3c0] hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Close order tracker"
+            className="-mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[#d3c3c0] hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -234,7 +240,7 @@ export const OrderStatusTracker: React.FC<OrderStatusTrackerProps> = ({
           </div>
         ) : (
           /* Scrollable Order Details & Stage Tracker */
-          <div className="p-5 space-y-6 overflow-y-auto flex-1">
+          <div className="p-5 space-y-6 overflow-y-auto overflow-x-hidden flex-1 min-h-0">
             {/* Order Header Summary */}
             <div className="bg-white p-4 rounded-xl border border-[#d3c3c0]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
               <div>

@@ -83,7 +83,7 @@ function formatPrivateKey(rawKey?: string): string {
   if ((key.startsWith('"') && key.endsWith('"')) || (key.startsWith("'") && key.endsWith("'"))) {
     key = key.slice(1, -1);
   }
-  return key.replace(/\\n/g, '\n').trim();
+  return key.replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n').replace(/\r\n/g, '\n').trim();
 }
 
 export function isFirestoreConfigured(): boolean {
@@ -120,22 +120,30 @@ export async function getFirestore(): Promise<Firestore> {
   const projectId = (process.env.FIREBASE_PROJECT_ID || '').trim().replace(/^["']|["']$/g, '');
   const clientEmail = (process.env.FIREBASE_CLIENT_EMAIL || '').trim().replace(/^["']|["']$/g, '');
   const privateKey = formatPrivateKey(process.env.FIREBASE_PRIVATE_KEY);
+  const databaseId = (process.env.FIREBASE_DATABASE_ID || '').trim().replace(/^["']|["']$/g, '');
 
   try {
     // Lazily load Firebase Admin SDK with dynamic import only when database is configured and requested
-    const { initializeApp, cert, getApps } = await import('firebase-admin/app');
+    const { initializeApp, cert, getApps, getApp } = await import('firebase-admin/app');
     const { getFirestore: initFirestore } = await import('firebase-admin/firestore');
 
-    if (!getApps().length) {
-      initializeApp({
-        credential: cert({
-          projectId,
-          clientEmail,
-          privateKey,
-        }),
-      });
+    const app = getApps().length
+      ? getApp()
+      : initializeApp({
+          credential: cert({
+            projectId,
+            clientEmail,
+            privateKey,
+          }),
+        });
+
+    const db = databaseId && databaseId !== '(default)' ? initFirestore(app, databaseId) : initFirestore(app);
+    try {
+      db.settings({ ignoreUndefinedProperties: true });
+    } catch {
+      // Ignore if Firestore settings were already locked in this process
     }
-    firestoreDb = initFirestore();
+    firestoreDb = db;
     return firestoreDb;
   } catch (err: any) {
     // Never log any part of the credentials
@@ -486,6 +494,16 @@ export async function getDbSubscribers(): Promise<EmailSubscriber[]> {
   return snap.docs.map((d) => d.data() as EmailSubscriber);
 }
 
+function stripUndefinedFields<T extends Record<string, any>>(obj: T): T {
+  const cleaned: Record<string, any> = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v !== undefined) {
+      cleaned[k] = v;
+    }
+  }
+  return cleaned as T;
+}
+
 export async function addDbSubscriber(subscriber: {
   email: string;
   source?: string;
@@ -493,8 +511,10 @@ export async function addDbSubscriber(subscriber: {
   phone?: string;
   interest?: string;
   consent?: boolean;
+  consentTimestamp?: string;
 }): Promise<{ subscriber: EmailSubscriber; isNew: boolean }> {
   const cleanEmail = subscriber.email.trim().toLowerCase();
+  const nowIso = new Date().toISOString();
   const db = await getFirestore();
 
   const snap = await db
@@ -507,27 +527,39 @@ export async function addDbSubscriber(subscriber: {
     const existingDoc = snap.docs[0];
     const existingData = existingDoc.data() as EmailSubscriber;
 
-    const updated: EmailSubscriber = {
+    const mergedConsent =
+      subscriber.consent !== undefined ? subscriber.consent : existingData.consent;
+    const consentTs =
+      subscriber.consent === true
+        ? subscriber.consentTimestamp || nowIso
+        : existingData.consentTimestamp;
+
+    const updated: EmailSubscriber = stripUndefinedFields({
       ...existingData,
       phone: subscriber.phone !== undefined ? subscriber.phone : existingData.phone,
       interest: subscriber.interest !== undefined ? subscriber.interest : existingData.interest,
-      consent: subscriber.consent !== undefined ? subscriber.consent : existingData.consent,
-    };
+      source: subscriber.source || existingData.source || 'waitlist',
+      consent: mergedConsent,
+      consentTimestamp: consentTs,
+      updatedAt: nowIso,
+    });
 
     await existingDoc.ref.set(updated, { merge: true });
     return { subscriber: updated, isNew: false };
   }
 
-  const newSub: EmailSubscriber = {
+  const newSub: EmailSubscriber = stripUndefinedFields({
     id: `sub-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
     email: cleanEmail,
-    createdAt: new Date().toISOString(),
+    createdAt: nowIso,
+    updatedAt: nowIso,
     source: subscriber.source || 'waitlist',
     discountCode: subscriber.discountCode || 'XINCHAO10',
     phone: subscriber.phone || undefined,
     interest: subscriber.interest || undefined,
     consent: subscriber.consent !== undefined ? subscriber.consent : false,
-  };
+    consentTimestamp: subscriber.consent ? subscriber.consentTimestamp || nowIso : undefined,
+  });
 
   await db.collection('subscribers').doc(newSub.id).set(newSub);
   return { subscriber: newSub, isNew: true };

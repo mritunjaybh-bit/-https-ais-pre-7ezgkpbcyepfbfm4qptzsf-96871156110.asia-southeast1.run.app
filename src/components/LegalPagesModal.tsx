@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, ShieldCheck, FileText, RotateCcw, Truck, HelpCircle, Mail, BookOpen } from 'lucide-react';
 import { SiteSettings } from '../types';
+import { useModalEffects } from '../utils/useModalEffects';
 
 export type LegalDocType =
   | 'privacy'
@@ -30,6 +31,8 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
     setActiveDoc(initialDoc);
   }, [initialDoc]);
 
+  useModalEffects(isOpen, onClose);
+
   if (!isOpen) return null;
 
   const legalName = siteSettings?.legalName?.trim() || 'SuleVina International Ventures (OPC) Private Limited';
@@ -58,22 +61,30 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 font-sans">
-      <div className="relative w-full max-w-4xl bg-[#fcfbf7] text-[#140d09] rounded-2xl shadow-2xl border border-[#c5a880]/30 overflow-hidden flex flex-col max-h-[92vh]">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="legal-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] font-sans"
+    >
+      <div className="relative w-[min(94vw,860px)] max-h-[min(88dvh,calc(100dvh-1.5rem))] bg-[#fcfbf7] text-[#140d09] rounded-2xl shadow-2xl border border-[#c5a880]/30 overflow-hidden flex flex-col">
         {/* Top Header */}
-        <div className="p-4 sm:p-6 bg-[#140d09] text-[#fcfbf7] border-b border-[#c5a880]/20 flex items-center justify-between shrink-0">
-          <div>
+        <div className="px-4 sm:px-6 py-4 bg-[#140d09] text-[#fcfbf7] border-b border-[#c5a880]/20 flex items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
             <span className="text-[10px] uppercase tracking-[0.25em] text-[#c5a880] block font-medium">
               Legal & Brand Transparency
             </span>
-            <h2 className="text-xl sm:text-2xl font-serif text-[#fcfbf7] tracking-tight">
+            <h2 id="legal-modal-title" className="text-lg sm:text-2xl font-serif text-[#fcfbf7] tracking-tight leading-snug">
               Cà Phê Vietnam Policies & Information
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-[#8c827a] hover:text-[#fcfbf7] rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            className="-mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#8c827a] hover:text-[#fcfbf7] rounded-full hover:bg-white/10 transition-colors cursor-pointer shrink-0"
             aria-label="Close legal modal"
           >
             <X className="w-5 h-5" />
@@ -104,7 +115,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-xs text-[#3a312a] font-light leading-relaxed">
+        <div className="flex-1 min-h-0 p-5 sm:p-7 overflow-y-auto overflow-x-hidden space-y-6 text-xs text-[#3a312a] font-light leading-relaxed">
           {/* 1. PRIVACY POLICY */}
           {activeDoc === 'privacy' && (
             <div className="space-y-6">

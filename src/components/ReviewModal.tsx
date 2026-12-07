@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { ProductItem } from '../types.ts';
 import { Star, X, CheckCircle2, AlertCircle, RefreshCw, Send, ShieldCheck } from 'lucide-react';
+import { useModalEffects } from '../utils/useModalEffects.ts';
 
 interface ReviewModalProps {
   product: ProductItem | null;
@@ -24,6 +25,20 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleResetAndClose = useCallback(() => {
+    setIsSuccess(false);
+    setError(null);
+    setOrderId('');
+    setCustomerEmail('');
+    setCustomerName('');
+    setRating(5);
+    setTitle('');
+    setComment('');
+    onClose();
+  }, [onClose]);
+
+  useModalEffects(Boolean(isOpen && product), handleResetAndClose);
 
   if (!isOpen || !product) return null;
 
@@ -85,37 +100,43 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
     }
   };
 
-  const handleResetAndClose = () => {
-    setIsSuccess(false);
-    setError(null);
-    setOrderId('');
-    setCustomerEmail('');
-    setCustomerName('');
-    setRating(5);
-    setTitle('');
-    setComment('');
-    onClose();
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-[#1d1210] text-[#fcfbf7] rounded-2xl border border-[#c5a880]/40 p-6 sm:p-7 shadow-2xl relative space-y-5">
-        <button
-          type="button"
-          onClick={handleResetAndClose}
-          className="absolute top-4 right-4 text-[#a3978f] hover:text-white transition-colors cursor-pointer"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {isSuccess ? (
-          <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-7 h-7" />
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="review-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleResetAndClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+    >
+      <div className="w-[min(92vw,440px)] max-h-[min(88dvh,calc(100dvh-1.5rem))] bg-[#1d1210] text-[#fcfbf7] rounded-2xl border border-[#c5a880]/40 shadow-2xl relative flex flex-col overflow-hidden">
+        <div className="shrink-0 flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-[#3e2723] bg-[#1d1210]">
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2 text-[#c5a880] text-[10px] uppercase font-bold tracking-[0.2em]">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>Verified Tasting Review</span>
             </div>
-            <h3 className="font-serif font-bold text-2xl text-white">
-              Tasting Review Received
+            <h3 id="review-modal-title" className="font-serif font-bold text-lg sm:text-xl text-white leading-snug">
+              {isSuccess ? 'Tasting Review Received' : `Review: ${product.name}`}
             </h3>
+          </div>
+          <button
+            type="button"
+            onClick={handleResetAndClose}
+            aria-label="Close review modal"
+            className="-mr-2 -mt-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#a3978f] hover:text-white transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 py-4 space-y-4">
+        {isSuccess ? (
+          <div className="text-center py-4 space-y-4">
+            <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-6 h-6" />
+            </div>
             <p className="text-xs text-[#a3978f] leading-relaxed max-w-sm mx-auto">
               Thank you for sharing your experience with{' '}
               <strong className="text-[#c5a880]">{product.name}</strong>. In accordance with our authenticity policy, our roastery team verifies the order before publishing.
@@ -127,25 +148,16 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
             <button
               type="button"
               onClick={handleResetAndClose}
-              className="mt-4 px-6 py-2.5 rounded-full bg-[#c5a880] hover:bg-[#b89a70] text-[#140d09] font-medium text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              className="mt-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#c5a880] hover:bg-[#b89a70] text-[#140d09] font-medium text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
               Done
             </button>
           </div>
         ) : (
           <>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 text-[#c5a880] text-[10px] uppercase font-bold tracking-[0.2em]">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Verified Tasting Review</span>
-              </div>
-              <h3 className="font-serif font-bold text-xl text-white">
-                Review: {product.name}
-              </h3>
-              <p className="text-xs text-[#a3978f] leading-relaxed">
-                To guarantee 100% authentic feedback, reviews require a Delivered Order ID.
-              </p>
-            </div>
+            <p className="text-xs text-[#a3978f] leading-relaxed">
+              To guarantee 100% authentic feedback, reviews require a Delivered Order ID.
+            </p>
 
             {error && (
               <div className="p-3 rounded-xl bg-rose-950/80 border border-rose-700/60 text-xs text-rose-200 flex items-center gap-2">
@@ -289,6 +301,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
             </form>
           </>
         )}
+        </div>
       </div>
     </div>
   );

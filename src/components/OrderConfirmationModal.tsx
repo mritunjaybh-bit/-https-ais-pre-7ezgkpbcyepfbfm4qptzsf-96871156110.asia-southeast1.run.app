@@ -11,8 +11,10 @@ import {
   Check,
   Clock,
   ExternalLink,
+  X,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { useModalEffects } from '../utils/useModalEffects';
 
 interface OrderConfirmationModalProps {
   isOpen: boolean;
@@ -60,6 +62,8 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
     }
   }, [isOpen]);
 
+  useModalEffects(Boolean(isOpen && orderDetails), onClose);
+
   if (!isOpen || !orderDetails) return null;
 
   const siteOrigin =
@@ -94,28 +98,42 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
   return (
     <div
       id="order-confirmation-modal-backdrop"
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto font-sans"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-confirmation-title"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] font-sans"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
         id="order-confirmation-modal"
-        className="bg-[#fcfbf7] w-full max-w-lg border border-[#c5a880]/40 shadow-2xl overflow-hidden my-6 text-xs text-[#140d09]"
+        className="bg-[#fcfbf7] w-[min(92vw,500px)] max-h-[min(90dvh,calc(100dvh-1.5rem))] border border-[#c5a880]/40 shadow-2xl flex flex-col overflow-hidden text-xs text-[#140d09]"
       >
-        {/* Receipt Header */}
-        <div className="bg-[#140d09] text-[#fcfbf7] p-6 sm:p-7 text-center space-y-2 border-b border-[#c5a880]/30">
-          <div className="w-12 h-12 bg-[#c5a880]/15 border border-[#c5a880]/50 text-[#c5a880] flex items-center justify-center mx-auto mb-1">
-            <CheckCircle className="w-6 h-6" />
+        {/* Pinned Receipt Header with Top-Right Close */}
+        <div className="bg-[#140d09] text-[#fcfbf7] px-5 py-4 text-center space-y-1.5 border-b border-[#c5a880]/30 relative shrink-0">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close order confirmation"
+            className="absolute top-2.5 right-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#a3978f] hover:text-[#fcfbf7] transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <div className="w-10 h-10 bg-[#c5a880]/15 border border-[#c5a880]/50 text-[#c5a880] flex items-center justify-center mx-auto">
+            <CheckCircle className="w-5 h-5" />
           </div>
-          <h3 className="text-2xl font-normal text-[#fcfbf7] font-serif">
+          <h3 id="order-confirmation-title" className="text-xl sm:text-2xl font-normal text-[#fcfbf7] font-serif px-8">
             Your order has been placed
           </h3>
           <p className="text-xs text-[#d7cfc7] font-light max-w-sm mx-auto">
             A confirmation email has been sent to{' '}
-            <strong className="text-[#c5a880] font-mono">{orderDetails.customerEmail}</strong>.
+            <strong className="text-[#c5a880] font-mono break-all">{orderDetails.customerEmail}</strong>.
           </p>
         </div>
+
+        {/* Scrollable Content */}
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
 
         {/* Order Metadata */}
         <div className="bg-[#f8f5ee] p-4 border-b border-[#c5a880]/25 grid grid-cols-2 sm:grid-cols-3 gap-3 tabular-nums">
@@ -250,7 +268,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
         </div>
 
         {/* Items */}
-        <div className="p-4 space-y-3 max-h-44 overflow-y-auto bg-[#fcfbf7]">
+        <div className="p-4 space-y-3 bg-[#fcfbf7]">
           <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-[#6e635d] border-b border-[#c5a880]/20 pb-1">
             <span>Order Items</span>
             <span>Subtotal</span>
@@ -301,9 +319,10 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
             </div>
           )}
         </div>
+        </div>
 
-        {/* Footer */}
-        <div className="bg-white p-4 border-t border-[#c5a880]/30 flex flex-wrap items-center justify-between gap-2.5">
+        {/* Pinned Footer */}
+        <div className="bg-white p-4 border-t border-[#c5a880]/30 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => window.print()}

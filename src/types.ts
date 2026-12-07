@@ -229,11 +229,13 @@ export interface EmailSubscriber {
   id: string;
   email: string;
   createdAt: string;
+  updatedAt?: string;
   source: string;
   discountCode?: string;
   phone?: string;
   interest?: string;
   consent?: boolean;
+  consentTimestamp?: string;
 }
 
 export interface SiteSettings {

@@ -7,6 +7,7 @@ import { saveOrderAsync } from '../utils/orderStorage';
 import { trackInitiateCheckout } from '../utils/metaPixel';
 import { checkIndianPincodeDelivery } from '../utils/deliveryIndia';
 import { LegalDocType } from './LegalPagesModal';
+import { validateEmailAddress, validateIndianPhoneOptional } from '../utils/validation';
 import {
   ShoppingBag,
   Trash2,
@@ -468,37 +469,59 @@ export const OnePageCheckout: React.FC<OnePageCheckoutProps> = ({
 
   const handleWaitlistSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (waitlistSubmitting) return;
     setWaitlistError(null);
-    const clean = waitlistEmail.trim().toLowerCase();
-    if (!clean || !clean.includes('@')) {
-      setWaitlistError('Please provide a valid email address.');
+
+    const emailCheck = validateEmailAddress(waitlistEmail);
+    if (!emailCheck.valid) {
+      setWaitlistError(emailCheck.error || 'Please provide a valid email address.');
       return;
     }
+
+    const phoneCheck = validateIndianPhoneOptional(waitlistPhone);
+    if (!phoneCheck.valid) {
+      setWaitlistError(
+        phoneCheck.error ||
+          'Please enter a valid 10-digit Indian mobile number (e.g. +91 98765 43210).'
+      );
+      return;
+    }
+
     if (!waitlistConsent) {
       setWaitlistError('Please tick the consent checkbox to receive launch notices.');
       return;
     }
+
     setWaitlistSubmitting(true);
     try {
       const res = await fetch('/api/subscribers', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: clean,
-          phone: waitlistPhone.trim() || undefined,
+          email: emailCheck.clean,
+          phone: phoneCheck.normalized,
           interest: waitlistInterest.trim() || 'General Launch Collection',
           consent: true,
+          consentTimestamp: new Date().toISOString(),
           source: 'checkout_waitlist_mode',
         }),
       });
-      const data = await res.json();
-      if (res.ok && data.success) {
+      const rawText = await res.text();
+      let data: any = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
+      if (res.ok && data?.success) {
         setWaitlistSuccess(true);
+      } else if (res.status >= 400 && res.status < 500 && data?.error) {
+        setWaitlistError(String(data.error));
       } else {
-        setWaitlistError(data.error || 'Failed to submit. Please try again.');
+        setWaitlistError('Unable to register your waitlist entry at this moment. Please try again shortly.');
       }
     } catch {
-      setWaitlistError('Network error. Please try again.');
+      setWaitlistError('Unable to register your waitlist entry at this moment. Please try again shortly.');
     } finally {
       setWaitlistSubmitting(false);
     }

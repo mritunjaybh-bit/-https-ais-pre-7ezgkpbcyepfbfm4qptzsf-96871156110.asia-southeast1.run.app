@@ -12,6 +12,7 @@ import {
   Clock
 } from 'lucide-react';
 import { WaitlistModal } from './WaitlistModal';
+import { useModalEffects } from '../utils/useModalEffects';
 
 interface ChatMessage {
   id: string;
@@ -73,6 +74,8 @@ export const CoffeeMasterChat: React.FC<CoffeeMasterChatProps> = ({
   const [quizAnswers, setQuizAnswers] = useState<QuizAnswers>({});
   const [waitlistProduct, setWaitlistProduct] = useState<ProductItem | null>(null);
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
+
+  useModalEffects(isOpen && !isWaitlistOpen, () => setIsOpen(false));
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -280,37 +283,47 @@ export const CoffeeMasterChat: React.FC<CoffeeMasterChatProps> = ({
 
       {/* Sommelier Modal Drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-end sm:justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full sm:max-w-md h-[88vh] sm:h-[650px] bg-[#140d09] text-[#fcfbf7] border border-[#c5a880]/40 flex flex-col justify-between shadow-2xl overflow-hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Cà Phê Sommelier"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] bg-black/70 backdrop-blur-xs animate-in fade-in duration-200"
+        >
+          <div className="w-[min(94vw,420px)] h-[min(86dvh,600px)] max-h-[min(88dvh,calc(100dvh-1.5rem))] bg-[#140d09] text-[#fcfbf7] border border-[#c5a880]/40 flex flex-col justify-between shadow-2xl overflow-hidden">
             {/* Header */}
-            <div className="p-4 bg-[#1e1511] border-b border-[#c5a880]/20 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 border border-[#c5a880]/50 flex items-center justify-center text-[#c5a880]">
+            <div className="px-4 py-3 bg-[#1e1511] border-b border-[#c5a880]/20 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 border border-[#c5a880]/50 flex items-center justify-center text-[#c5a880] shrink-0">
                   <Sparkles className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="font-serif text-base text-[#fcfbf7] font-normal">
+                <div className="min-w-0">
+                  <h3 className="font-serif text-base text-[#fcfbf7] font-normal truncate">
                     Cà Phê Sommelier
                   </h3>
-                  <p className="text-[10px] text-[#c5a880] uppercase tracking-wider">
+                  <p className="text-[10px] text-[#c5a880] uppercase tracking-wider truncate">
                     Planned Range Guide
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   onClick={handleResetQuiz}
                   title="Restart Sommelier"
-                  className="p-1.5 text-[#a3978f] hover:text-[#c5a880] transition-colors cursor-pointer"
+                  aria-label="Restart Sommelier quiz"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#a3978f] hover:text-[#c5a880] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-1.5 text-[#a3978f] hover:text-[#c5a880] transition-colors cursor-pointer"
+                  aria-label="Close Sommelier"
+                  className="-mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#a3978f] hover:text-[#c5a880] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -318,7 +331,7 @@ export const CoffeeMasterChat: React.FC<CoffeeMasterChatProps> = ({
             </div>
 
             {/* Chat Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs font-light">
+            <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 space-y-4 text-xs font-light">
               {messages.map((msg) => (
                 <div
                   key={msg.id}

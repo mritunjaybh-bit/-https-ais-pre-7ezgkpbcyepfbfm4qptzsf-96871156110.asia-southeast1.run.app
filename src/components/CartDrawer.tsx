@@ -5,6 +5,7 @@ import { sendOrderEmails, EmailSendResult } from '../utils/emailService';
 import { openRazorpayCheckout } from '../utils/razorpayService';
 import { saveOrderAsync } from '../utils/orderStorage';
 import { checkIndianPincodeDelivery } from '../utils/deliveryIndia';
+import { useModalEffects } from '../utils/useModalEffects';
 import {
   X,
   Trash2,
@@ -93,6 +94,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     }
     return null;
   }, [cityPincode]);
+
+  useModalEffects(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -350,6 +353,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   return (
     <div
       id="cart-drawer-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Shopping bag drawer"
       className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex justify-end font-sans"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -357,13 +363,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     >
       <div
         id="cart-drawer-panel"
-        className="w-full max-w-md bg-[#fcfbf7] h-full shadow-2xl flex flex-col justify-between border-l border-[#c5a880]/35 text-[#140d09]"
+        className="w-[min(100vw,420px)] bg-[#fcfbf7] h-dvh max-h-dvh shadow-2xl flex flex-col justify-between border-l border-[#c5a880]/35 text-[#140d09] pb-[env(safe-area-inset-bottom,0px)]"
       >
         {/* Header */}
-        <div className="bg-[#140d09] text-[#fcfbf7] p-5 flex items-center justify-between border-b border-[#c5a880]/30 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <ShoppingBag className="w-5 h-5 text-[#c5a880]" />
-            <h3 className="font-serif text-lg font-normal text-[#fcfbf7] tabular-nums">
+        <div className="bg-[#140d09] text-[#fcfbf7] px-5 py-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] flex items-center justify-between border-b border-[#c5a880]/30 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShoppingBag className="w-5 h-5 text-[#c5a880] shrink-0" />
+            <h3 className="font-serif text-lg font-normal text-[#fcfbf7] tabular-nums truncate">
               Your Coffee Bag ({items.reduce((a, b) => a + b.quantity, 0)})
             </h3>
           </div>
@@ -371,7 +377,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="w-9 h-9 flex items-center justify-center text-[#a3978f] hover:text-[#fcfbf7] hover:bg-white/10 transition-colors cursor-pointer"
+            className="-mr-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#a3978f] hover:text-[#fcfbf7] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -411,7 +417,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         </div>
 
         {/* Cart Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-5 space-y-5">
           {items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4">
               <div className="w-14 h-14 border border-[#c5a880]/40 bg-[#f8f5ee] flex items-center justify-center text-[#9c7e54]">

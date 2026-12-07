@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { ProductItem, CartItem, Currency } from '../types.ts';
 import { formatPrice } from '../utils/formatCurrency.ts';
 import { X, Clock, Thermometer, Droplet, Coffee, Sparkles, Check, ChevronRight } from 'lucide-react';
+import { useModalEffects } from '../utils/useModalEffects.ts';
 
 interface BrewRecipeModalProps {
   product: ProductItem | null;
@@ -20,23 +21,7 @@ export const BrewRecipeModal: React.FC<BrewRecipeModalProps> = ({
   onAddToCart,
   onOpenBrewStudio,
 }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
+  useModalEffects(Boolean(isOpen && product && product.brewRecipe), onClose);
 
   if (!isOpen || !product || !product.brewRecipe) {
     return null;
@@ -71,32 +56,32 @@ export const BrewRecipeModal: React.FC<BrewRecipeModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="recipe-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[#fcfbf7] border border-[#c5a880]/30 rounded-2xl shadow-2xl text-[#1a120b] flex flex-col"
-        style={{ scrollbarWidth: 'thin' }}
+        className="relative w-[min(94vw,672px)] max-h-[min(88dvh,calc(100dvh-1.5rem))] overflow-hidden bg-[#fcfbf7] border border-[#c5a880]/30 rounded-2xl shadow-2xl text-[#1a120b] flex flex-col"
       >
-        {/* Sticky Header with Luxury Close */}
-        <div className="sticky top-0 z-10 bg-[#fcfbf7]/95 backdrop-blur-md px-6 sm:px-8 py-5 border-b border-[#c5a880]/20 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        {/* Pinned Header with Accessible Close */}
+        <div className="shrink-0 bg-[#fcfbf7]/95 backdrop-blur-md px-5 sm:px-7 py-3.5 border-b border-[#c5a880]/20 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 min-w-0">
             <span className="text-[10px] tracking-[0.25em] uppercase text-[#8c6d3f] font-medium">
               Official Roastery Method
             </span>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close recipe"
-            className="w-8 h-8 rounded-full border border-[#c5a880]/30 flex items-center justify-center text-[#5c4a3b] hover:text-[#1a120b] hover:border-[#1a120b] transition-colors cursor-pointer"
+            className="-mr-2 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-[#5c4a3b] hover:text-[#1a120b] transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="px-6 sm:px-8 py-6 space-y-7">
+        <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 sm:px-7 py-5 space-y-6" style={{ scrollbarWidth: 'thin' }}>
           {/* Title Lockup */}
           <div className="border-b border-[#c5a880]/20 pb-5">
             <span className="text-xs text-[#8c6d3f] italic font-serif">
@@ -232,7 +217,7 @@ export const BrewRecipeModal: React.FC<BrewRecipeModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="sticky bottom-0 bg-[#fcfbf7]/95 backdrop-blur-md px-6 sm:px-8 py-4 border-t border-[#c5a880]/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="shrink-0 bg-[#fcfbf7]/95 backdrop-blur-md px-5 sm:px-7 py-3.5 border-t border-[#c5a880]/20 flex flex-col sm:flex-row items-center justify-between gap-3">
           {onOpenBrewStudio && (
             <button
               onClick={() => {
