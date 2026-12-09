@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { BlogPost } from '../types';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { BlogSEO } from './BlogSEO';
+import { OptimizedImage } from './OptimizedImage';
 import {
   Clock,
   ArrowRight,
@@ -104,9 +105,9 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
           <div className="bg-white border border-[#c5a880]/35 overflow-hidden group">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
               <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-96 overflow-hidden bg-[#140d09]">
-                <img
+                <OptimizedImage
                   src={featuredPost.featuredImage}
-                  alt={featuredPost.title}
+                  alt={featuredPost.imageCaption || featuredPost.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
@@ -195,9 +196,9 @@ export const BlogListingPage: React.FC<BlogListingPageProps> = ({
                 >
                   <div>
                     <div className="relative aspect-4/3 overflow-hidden bg-[#140d09]">
-                      <img
+                      <OptimizedImage
                         src={post.featuredImage}
-                        alt={post.title}
+                        alt={post.imageCaption || post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ActiveTab } from '../types';
 import { ArrowRight } from 'lucide-react';
+import { OptimizedImage } from './OptimizedImage';
 
 interface HeroBannerProps {
   onSelectTab: (tab: ActiveTab) => void;
@@ -84,9 +85,10 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           <div className="lg:col-span-6">
             <div className="relative border border-[#c5a880]/30 bg-[#1e140e] overflow-hidden shadow-2xl">
               <div className="aspect-4/3 sm:aspect-16/10 w-full overflow-hidden">
-                <img
+                <OptimizedImage
                   src="/images/hero-ritual.jpg"
-                  alt="Vietnamese coffee ritual presented by Cà Phê"
+                  alt="Warm ceramic cup of Vietnamese coffee beside a dark espresso-brown and champagne-gold single-serve sachet on rustic timber table"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-center"
                 />
               </div>

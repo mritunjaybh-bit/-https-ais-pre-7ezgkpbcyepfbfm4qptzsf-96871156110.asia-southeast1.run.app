@@ -8,6 +8,7 @@ import {
 } from '../types';
 import { PRODUCT_ITEMS } from '../data/coffeeData';
 import { formatPrice } from '../utils/formatCurrency';
+import { OptimizedImage } from './OptimizedImage';
 import {
   ArrowRight,
   Check,
@@ -249,9 +250,9 @@ export const VietnameseStoryTeaser: React.FC<{ onSelectTab: (tab: ActiveTab) => 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
             <div className="aspect-4/3 w-full overflow-hidden border border-[#c5a880]/30 bg-[#140d09]">
-              <img
+              <OptimizedImage
                 src="/images/story-discovery.jpg"
-                alt="Vietnamese coffee story and tasting box craft"
+                alt="Dark espresso-wood Vietnamese coffee discovery tasting box with champagne-gold and espresso-brown sachets beside a freshly brewed cup"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -343,9 +344,9 @@ export const BestsellersSection: React.FC<BestsellersSectionProps> = ({
               >
                 <div>
                   <div className="relative aspect-4/3 w-full bg-[#140d09] overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={product.imageUrl}
-                      alt={product.name}
+                      alt={`${product.name} — ${product.tagline}`}
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
@@ -468,9 +469,9 @@ export const GiftingDiscoverySection: React.FC<{ onSelectTab: (tab: ActiveTab) =
           </div>
 
           <div className="lg:col-span-5 relative min-h-[260px]">
-            <img
+            <OptimizedImage
               src="/images/story-discovery.jpg"
-              alt="Cà Phê Vietnamese Coffee Discovery Tasting Box"
+              alt="Assorted single-serve Vietnamese coffee sachets arranged inside a dark timber Cà Phê discovery and gifting box"
               className="w-full h-full object-cover"
               loading="lazy"
             />

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BlogPost } from '../types';
 import { getRecentBlogPosts } from '../data/blogPosts';
 import { BlogSEO } from './BlogSEO';
+import { OptimizedImage } from './OptimizedImage';
 import {
   ArrowLeft,
   Clock,
@@ -119,9 +120,9 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
         {/* Featured Image */}
         <figure className="space-y-2">
           <div className="w-full h-72 sm:h-96 overflow-hidden border border-[#c5a880]/30 bg-[#140d09]">
-            <img
+            <OptimizedImage
               src={post.featuredImage}
-              alt={post.title}
+              alt={post.imageCaption || post.title}
               className="w-full h-full object-cover"
             />
           </div>
@@ -196,7 +197,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               case 'image':
                 return (
                   <figure key={idx} className="my-6 space-y-2">
-                    <img src={block.url} alt={block.alt} className="w-full border border-[#c5a880]/30" />
+                    <OptimizedImage src={block.url} alt={block.alt} className="w-full border border-[#c5a880]/30" />
                     {block.caption && (
                       <figcaption className="text-center text-[11px] text-[#8c827a] italic">
                         {block.caption}
@@ -271,9 +272,9 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
                   onClick={() => onSelectRelatedPost(rel)}
                   className="bg-white border border-[#c5a880]/30 hover:border-[#140d09] p-4 transition-colors cursor-pointer flex gap-3 group"
                 >
-                  <img
+                  <OptimizedImage
                     src={rel.featuredImage}
-                    alt={rel.title}
+                    alt={rel.imageCaption || rel.title}
                     className="w-20 h-20 object-cover shrink-0 bg-[#140d09]"
                   />
                   <div className="space-y-1 min-w-0">

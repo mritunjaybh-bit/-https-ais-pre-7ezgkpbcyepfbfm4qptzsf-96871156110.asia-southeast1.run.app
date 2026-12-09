@@ -7,6 +7,7 @@ import {
 } from '../data/coffeeData';
 import { HeritageDivider } from './HeritageDivider';
 import { BrewingGuidesSection } from './BrewingGuidesSection';
+import { OptimizedImage } from './OptimizedImage';
 import { MapPin, Clock, Sparkles, Leaf } from 'lucide-react';
 
 interface HeritageStoryProps {
@@ -46,9 +47,9 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
       <div className="bg-white border border-[#c5a880]/30 overflow-hidden mb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-6 relative aspect-4/3 lg:aspect-auto bg-[#140d09]">
-            <img
-              src="/images/hero-ritual.jpg"
-              alt="Vietnamese Coffee Ritual"
+            <OptimizedImage
+              src="/images/vietnamese-phin-drip.jpg"
+              alt="Traditional stainless steel Vietnamese Phin filter dripping rich espresso slowly onto sweetened condensed milk beside dense ice cubes"
               className="w-full h-full object-cover"
             />
           </div>
@@ -122,9 +123,9 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
         <div className="bg-[#f8f5ee] border border-[#c5a880]/35 p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 aspect-4/3 overflow-hidden bg-[#140d09] border border-[#c5a880]/30">
-              <img
+              <OptimizedImage
                 src={currentRegion.imageUrl}
-                alt={currentRegion.title}
+                alt={`${currentRegion.city}: ${currentRegion.specialty} — ${currentRegion.title}`}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -182,9 +183,9 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
         <div className="bg-white border border-[#c5a880]/30 overflow-hidden">
           <div className="aspect-16/9 w-full bg-[#140d09] relative">
-            <img
+            <OptimizedImage
               src="/images/product-black.jpg"
-              alt="Vietnamese Coffee Depth"
+              alt="Pure unsweetened Vietnamese black coffee with natural dark crema in a fluted clear glass"
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -204,9 +205,9 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
 
         <div className="bg-white border border-[#c5a880]/30 overflow-hidden">
           <div className="aspect-16/9 w-full bg-[#140d09] relative">
-            <img
+            <OptimizedImage
               src="/images/product-3in1.jpg"
-              alt="Everyday Creamy Convenience"
+              alt="Creamy Vietnamese 3-in-1 milk coffee in an ivory ceramic cup next to a single-serve sachet and roasted beans"
               className="w-full h-full object-cover"
               loading="lazy"
             />
@@ -234,9 +235,9 @@ export const HeritageStory: React.FC<HeritageStoryProps> = ({
           >
             <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
               <div className="aspect-16/10 overflow-hidden bg-[#140d09] border border-[#c5a880]/30">
-                <img
+                <OptimizedImage
                   src={story.imageUrl}
-                  alt={story.title}
+                  alt={`${story.title} — ${story.subtitle}`}
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />

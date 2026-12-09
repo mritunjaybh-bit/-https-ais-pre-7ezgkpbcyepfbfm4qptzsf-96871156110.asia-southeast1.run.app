@@ -5,6 +5,7 @@ import { formatPrice } from '../utils/formatCurrency';
 import { X, ArrowRight, Droplets, ShoppingBag } from 'lucide-react';
 import { WaitlistModal } from './WaitlistModal';
 import { useModalEffects } from '../utils/useModalEffects';
+import { OptimizedImage } from './OptimizedImage';
 
 interface ProductDetailModalProps {
   isOpen?: boolean;
@@ -91,9 +92,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           {/* Scrollable Product Body */}
           <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
             <div className="relative h-44 sm:h-52 w-full bg-[#1e1511] overflow-hidden">
-              <img
+              <OptimizedImage
                 src={product.imageUrl}
-                alt={product.name}
+                alt={`${product.name} — ${product.tagline}`}
                 className="w-full h-full object-cover opacity-90"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#140d09] via-transparent to-black/20" />

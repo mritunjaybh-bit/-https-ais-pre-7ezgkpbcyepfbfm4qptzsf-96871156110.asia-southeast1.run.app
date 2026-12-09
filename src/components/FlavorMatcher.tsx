@@ -3,6 +3,7 @@ import { ProductItem, Currency } from '../types';
 import { PRODUCT_ITEMS, getProductById } from '../data/coffeeData';
 import { Sparkles, ArrowRight, RotateCcw, Check, Clock } from 'lucide-react';
 import { WaitlistModal } from './WaitlistModal';
+import { OptimizedImage } from './OptimizedImage';
 
 interface FlavorMatcherProps {
   currency: Currency;
@@ -258,9 +259,9 @@ export const FlavorMatcher: React.FC<FlavorMatcherProps> = ({
           <div className="py-8 space-y-8 animate-in fade-in duration-300">
             <div className="p-6 bg-white/5 border border-[#c5a880]/40 flex flex-col md:flex-row items-center gap-6">
               <div className="w-32 h-32 aspect-square shrink-0 overflow-hidden border border-[#c5a880]/30">
-                <img
+                <OptimizedImage
                   src={matchedProduct.imageUrl}
-                  alt={matchedProduct.name}
+                  alt={`${matchedProduct.name} — ${matchedProduct.tagline}`}
                   className="w-full h-full object-cover"
                 />
               </div>

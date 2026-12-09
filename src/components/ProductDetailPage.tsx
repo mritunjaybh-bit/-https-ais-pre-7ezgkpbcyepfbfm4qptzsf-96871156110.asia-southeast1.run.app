@@ -11,6 +11,7 @@ import { formatPrice } from '../utils/formatCurrency';
 import { checkIndianPincodeDelivery, PinDeliveryEstimate } from '../utils/deliveryIndia';
 import { LegalDocType } from './LegalPagesModal';
 import { WaitlistModal } from './WaitlistModal';
+import { OptimizedImage } from './OptimizedImage';
 import {
   ArrowLeft,
   ArrowRight,
@@ -175,9 +176,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           {/* Left Column: Sticky High-Res Gallery & Ingredients Transparency (6 cols) */}
           <div className="lg:col-span-6 lg:sticky lg:top-28 space-y-6">
             <div className="relative aspect-4/3 w-full bg-[#140d09] overflow-hidden border border-[#c5a880]/30">
-              <img
+              <OptimizedImage
                 src={liveProduct.imageUrl}
-                alt={liveProduct.name}
+                alt={`${liveProduct.name} (${liveProduct.vietnameseName}) — ${liveProduct.tagline}`}
                 className="w-full h-full object-cover"
               />
               <div className="absolute top-4 left-4">
@@ -616,9 +617,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   className="bg-white border border-[#c5a880]/30 hover:border-[#140d09] text-left transition-colors overflow-hidden cursor-pointer group"
                 >
                   <div className="aspect-4/3 w-full bg-[#140d09] overflow-hidden">
-                    <img
+                    <OptimizedImage
                       src={rel.imageUrl}
-                      alt={rel.name}
+                      alt={`${rel.name} — ${rel.tagline}`}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />

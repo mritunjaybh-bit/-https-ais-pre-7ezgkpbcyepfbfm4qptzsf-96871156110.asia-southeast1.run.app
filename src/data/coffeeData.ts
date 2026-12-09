@@ -5,7 +5,7 @@ export const LOCAL_PRODUCT_IMAGE_MAP: Record<string, string> = {
   'vietnamese-3in1-instant-coffee': '/images/product-3in1.jpg',
   'pure-vietnamese-instant-black-coffee': '/images/product-black.jpg',
   'coconut-coffee': '/images/product-coconut.jpg',
-  'chocolate-coffee': '/images/product-chocolate-mocha.jpg',
+  'chocolate-coffee': '/images/product-hot-chocolate.jpg',
   'iced-mocha': '/images/product-chocolate-mocha.jpg',
   'vietnamese-coffee-discovery-pack': '/images/story-discovery.jpg',
 };
@@ -193,7 +193,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     isFlavoured: true,
     isInstant: true,
     basePriceINR: 0,
-    imageUrl: '/images/product-chocolate-mocha.jpg',
+    imageUrl: '/images/product-hot-chocolate.jpg',
     badge: 'Coming soon',
     beanBlend: 'Vietnamese Coffee Extract with Cocoa & Creamy Premix',
     tastingNotes: ['Dark Cocoa', 'Creamy Chocolate', 'Warm Coffee Finish'],
@@ -351,7 +351,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     flavorType: 'Chocolate & Cacao',
     isFlavoured: true,
     basePriceINR: 410,
-    imageUrl: '/images/product-chocolate-mocha.jpg',
+    imageUrl: '/images/product-hot-chocolate.jpg',
     badge: 'Archived Blend',
     roastLevel: 'French Butter Roast',
     beanBlend: 'Fine Robusta & Raw Cacao',
@@ -401,7 +401,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     flavorType: 'Egg Custard',
     isFlavoured: true,
     basePriceINR: 390,
-    imageUrl: '/images/product-3in1.jpg',
+    imageUrl: '/images/hanoi-egg-coffee.jpg',
     badge: 'Archived Blend',
     roastLevel: 'Dark',
     caffeineScore: 4,
@@ -426,7 +426,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     isFlavoured: true,
     isInstant: true,
     basePriceINR: 390,
-    imageUrl: '/images/product-3in1.jpg',
+    imageUrl: '/images/hanoi-egg-coffee.jpg',
     badge: 'Archived Blend',
     roastLevel: 'Medium-Dark',
     caffeineScore: 3,
@@ -499,7 +499,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     flavorType: 'Sea Salt Caramel',
     isFlavoured: true,
     basePriceINR: 415,
-    imageUrl: '/images/product-3in1.jpg',
+    imageUrl: '/images/hue-salted-coffee.jpg',
     badge: 'Archived Blend',
     roastLevel: 'Medium-Dark',
     caffeineScore: 4,
@@ -524,7 +524,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     isFlavoured: true,
     isInstant: true,
     basePriceINR: 375,
-    imageUrl: '/images/product-3in1.jpg',
+    imageUrl: '/images/hue-salted-coffee.jpg',
     badge: 'Archived Blend',
     roastLevel: 'Medium-Dark',
     caffeineScore: 3,
@@ -643,7 +643,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     description: 'A traditional Vietnamese blend roasted for slow gravity drip extraction.',
     category: 'coffee-powder',
     basePriceINR: 380,
-    imageUrl: '/images/hero-ritual.jpg',
+    imageUrl: '/images/vietnamese-phin-drip.jpg',
     badge: 'Archived Blend',
     roastLevel: 'French Butter Roast',
     caffeineScore: 4,
@@ -710,7 +710,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     category: 'instant-coffee',
     isInstant: true,
     basePriceINR: 340,
-    imageUrl: '/images/product-3in1.jpg',
+    imageUrl: '/images/saigon-iced-coffee.jpg',
     badge: 'Archived Blend',
     roastLevel: 'Medium-Dark',
     caffeineScore: 4,
@@ -799,7 +799,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     description: 'Stainless steel Phin dripper with traditional accessories.',
     category: 'brewing-gear',
     basePriceINR: 1190,
-    imageUrl: '/images/hero-ritual.jpg',
+    imageUrl: '/images/vietnamese-phin-drip.jpg',
     badge: 'Archived Gear',
     tastingNotes: ['Phin Dripper Included'],
     shelfLife: 'Non-perishable gear',
@@ -819,7 +819,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     description: 'Traditional solid brass Phin filter with screw-down plate.',
     category: 'brewing-gear',
     basePriceINR: 890,
-    imageUrl: '/images/hero-ritual.jpg',
+    imageUrl: '/images/vietnamese-phin-drip.jpg',
     badge: 'Archived Gear',
     tastingNotes: ['Solid Lathed Brass'],
     rating: 0,
@@ -838,7 +838,7 @@ export const PRODUCT_ITEMS: ProductItem[] = [
     description: 'Modern Phin filter with micro-perforations.',
     category: 'brewing-gear',
     basePriceINR: 750,
-    imageUrl: '/images/hero-ritual.jpg',
+    imageUrl: '/images/vietnamese-phin-drip.jpg',
     badge: 'Archived Gear',
     tastingNotes: ['Stainless Steel'],
     rating: 0,
@@ -887,7 +887,7 @@ export const REGIONAL_COFFEE_TRADITIONS = [
     specialty: 'Cà Phê Trứng (Egg Custard Coffee)',
     description: 'In the lantern-lit alleys of Hanoi, coffee is savored slowly—celebrating warm conversation and dessert-like creations.',
     mood: 'Contemplative, poetic, intellectual, historic',
-    imageUrl: '/images/hero-ritual.jpg',
+    imageUrl: '/images/hanoi-egg-coffee.jpg',
   },
   {
     id: 'saigon',
@@ -896,7 +896,7 @@ export const REGIONAL_COFFEE_TRADITIONS = [
     specialty: 'Cà Phê Sữa Đá (Iced Milk Coffee)',
     description: 'Under the tropical sun, tall glasses packed with ice cubes, condensed milk, and bold coffee define everyday street life.',
     mood: 'Vibrant, social, refreshing, timeless',
-    imageUrl: '/images/product-3in1.jpg',
+    imageUrl: '/images/saigon-iced-coffee.jpg',
   },
   {
     id: 'hue',
@@ -905,7 +905,7 @@ export const REGIONAL_COFFEE_TRADITIONS = [
     specialty: 'Cà Phê Cốt Dừa & Cà Phê Muối',
     description: 'Across Central Vietnam, creative cafés pair dark coffee with toasted coconut cream and gentle salted foam.',
     mood: 'Crafted, serene, harmonious',
-    imageUrl: '/images/product-coconut.jpg',
+    imageUrl: '/images/hue-salted-coffee.jpg',
   },
   {
     id: 'dalat',
@@ -914,7 +914,7 @@ export const REGIONAL_COFFEE_TRADITIONS = [
     specialty: 'Cà Phê Socola & Black Coffee',
     description: 'Cool mountain air pairs naturally with rich cocoa blends and pure black cups brewed patiently at dawn.',
     mood: 'Warm, grounded, aromatic',
-    imageUrl: '/images/product-black.jpg',
+    imageUrl: '/images/product-hot-chocolate.jpg',
   },
 ];
 
@@ -925,7 +925,7 @@ export const HERITAGE_STORIES = [
     subtitle: 'Why patience shapes Vietnamese coffee culture',
     excerpt: 'The Phin filter turned morning coffee into a deliberate, calming daily pause across Vietnamese homes and cafés.',
     content: 'Even as busy schedules favour quick single-serve formats, the spirit of slowing down for an aromatic cup remains at the heart of Vietnamese hospitality.',
-    imageUrl: '/images/hero-ritual.jpg',
+    imageUrl: '/images/vietnamese-phin-drip.jpg',
     highlight: 'Vietnamese coffee is never rushed—even when enjoyed effortlessly from a sachet.',
   },
   {
@@ -972,8 +972,10 @@ let liveProductsCache: ProductItem[] = [...PRODUCT_ITEMS];
 function enrichAndNormalizeProduct(p: ProductItem): ProductItem {
   const localMatch = PRODUCT_ITEMS.find((item) => item.id === p.id);
   const mappedLocalImg = LOCAL_PRODUCT_IMAGE_MAP[p.id];
+  const isLegacyChocolateMismatch =
+    p.id === 'chocolate-coffee' && p.imageUrl === '/images/product-chocolate-mocha.jpg';
   const safeImageUrl =
-    p.imageUrl && !p.imageUrl.includes('unsplash.com')
+    p.imageUrl && !p.imageUrl.includes('unsplash.com') && !isLegacyChocolateMismatch
       ? p.imageUrl
       : mappedLocalImg || localMatch?.imageUrl || '/images/hero-ritual.jpg';
 

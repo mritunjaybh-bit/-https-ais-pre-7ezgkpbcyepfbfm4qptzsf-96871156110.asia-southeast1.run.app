@@ -13,6 +13,7 @@ import { PRODUCT_ITEMS, fetchLiveProducts } from '../data/coffeeData';
 import { formatPrice } from '../utils/formatCurrency';
 import { ArrowRight, Heart, Sparkles } from 'lucide-react';
 import { WaitlistModal } from './WaitlistModal';
+import { OptimizedImage } from './OptimizedImage';
 
 interface ProductCatalogSectionProps {
   currency: Currency;
@@ -210,9 +211,9 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
               }`}
             >
               <div className="relative aspect-16/10 w-full overflow-hidden bg-[#140d09]">
-                <img
+                <OptimizedImage
                   src={col.image}
-                  alt={col.title}
+                  alt={`${col.title} — ${col.subtitle}`}
                   loading="lazy"
                   className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
                 />
@@ -290,9 +291,9 @@ export const ProductCatalogSection: React.FC<ProductCatalogSectionProps> = ({
                   onClick={() => onOpenProductModal(product)}
                   className="relative aspect-4/3 w-full overflow-hidden bg-[#140d09] cursor-pointer"
                 >
-                  <img
+                  <OptimizedImage
                     src={product.imageUrl}
-                    alt={product.name}
+                    alt={`${product.name} — ${product.tagline}`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-95 group-hover:opacity-100"
                   />

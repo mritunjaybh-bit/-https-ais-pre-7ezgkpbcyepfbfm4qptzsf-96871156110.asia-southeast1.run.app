@@ -17,6 +17,7 @@ import {
   Lightbulb,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { OptimizedImage } from './OptimizedImage';
 
 interface BrewingGuidesSectionProps {
   currency?: Currency;
@@ -97,7 +98,7 @@ const BREWING_GUIDES: BrewingGuide[] = [
     prepTime: '2 mins',
     brewTime: '5 mins',
     temperature: '92°C - 96°C',
-    headerImage: '/images/hero-ritual.jpg',
+    headerImage: '/images/vietnamese-phin-drip.jpg',
     equipment: [
       'Stainless Steel Vietnamese Phin Filter (180ml)',
       'Heat-resistant glass tumbler',
@@ -175,7 +176,7 @@ const BREWING_GUIDES: BrewingGuide[] = [
     prepTime: '5 mins',
     brewTime: '5 mins',
     temperature: '94°C + Warm Bath',
-    headerImage: '/images/product-3in1.jpg',
+    headerImage: '/images/hanoi-egg-coffee.jpg',
     equipment: ['Hand whisk / milk frother', 'Mixing bowl', 'Phin filter', 'Small glass cup'],
     ingredients: [
       { item: 'Room-Temperature Egg Yolks', amount: '2 yolks', note: 'Yolks only' },
@@ -238,7 +239,7 @@ const BREWING_GUIDES: BrewingGuide[] = [
     prepTime: '3 mins',
     brewTime: '4 mins',
     temperature: '94°C + Chilled Cream',
-    headerImage: '/images/product-black.jpg',
+    headerImage: '/images/hue-salted-coffee.jpg',
     equipment: ['Milk frother', 'Phin filter or kettle', 'Rocks glass'],
     ingredients: [
       { item: 'Chilled Whipping Cream', amount: '50ml' },
@@ -492,22 +493,32 @@ export const BrewingGuidesSection: React.FC<BrewingGuidesSectionProps> = () => {
 
       {/* Active Guide Panel */}
       <div className="bg-white border border-[#c5a880]/35 overflow-hidden mb-10">
-        <div className="bg-[#140d09] text-[#fcfbf7] p-6 sm:p-8 border-b border-[#c5a880]/25 space-y-2.5">
-          <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-[#c5a880]">
-            <span>{currentGuide.origin}</span>
-            <span aria-hidden="true">·</span>
-            <span>Prep: {currentGuide.prepTime}</span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1">
-              <Thermometer className="w-3.5 h-3.5" /> {currentGuide.temperature}
-            </span>
+        <div className="bg-[#140d09] text-[#fcfbf7] p-6 sm:p-8 border-b border-[#c5a880]/25 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-8 space-y-2.5">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-[#c5a880]">
+              <span>{currentGuide.origin}</span>
+              <span aria-hidden="true">·</span>
+              <span>Prep: {currentGuide.prepTime}</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
+                <Thermometer className="w-3.5 h-3.5" /> {currentGuide.temperature}
+              </span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-normal font-serif text-[#fcfbf7]">
+              {currentGuide.name}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#d7cfc7] font-light max-w-2xl">
+              {currentGuide.subtitle}
+            </p>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-normal font-serif text-[#fcfbf7]">
-            {currentGuide.name}
-          </h3>
-          <p className="text-xs sm:text-sm text-[#d7cfc7] font-light max-w-2xl">
-            {currentGuide.subtitle}
-          </p>
+          <div className="md:col-span-4 aspect-4/3 w-full overflow-hidden border border-[#c5a880]/30 bg-[#1b110c]">
+            <OptimizedImage
+              src={currentGuide.headerImage}
+              alt={`${currentGuide.name} (${currentGuide.origin}) — ${currentGuide.subtitle}`}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
 
         {/* Ingredients & Equipment */}
